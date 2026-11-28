@@ -1,5 +1,7 @@
 # XDJ-1000MK2 Plus
 
+**Current version: 1.0 (build 179)**, released 28 November 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+
 Enhanced firmware for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have:
 
 - The second player's waveform on your screen, so you can see whether two tracks are lined up
@@ -126,11 +128,11 @@ No firmware is provided here. You download the official firmware from AlphaTheta
 You need a Mac, a USB stick formatted as FAT32, and an XDJ-1000MK2.
 
 1. Download the official **v1.45** firmware from the [XDJ-1000MK2 Firmware page](https://support.alphatheta.com/en-US/articles/4404821857945) and unzip it. You will have a file named `XDJ1KMK2.UPD`.
-2. Download [`xdj-patch.py`](xdj-patch.py) from this page.
+2. Download the patcher, [`xdj-patch-1.0.py`](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/download/v1.0/xdj-patch-1.0.py). The number in its name is the version it installs.
 3. Open Terminal and run the patcher on the firmware file:
 
    ```
-   python3 ~/Downloads/xdj-patch.py ~/Downloads/XDJ1KMK2.UPD
+   python3 ~/Downloads/xdj-patch-1.0.py ~/Downloads/XDJ1KMK2.UPD
    ```
 
    The first time, macOS may offer to install Apple's Command Line Tools. Accept, then run the command again.
@@ -146,6 +148,22 @@ Then update the player, following the official [Firmware Update Guide](https://s
 5. When the screen says the update is completed, turn the player off, remove the stick and turn it on again.
 
 Repeat for each player.
+
+## Versions and updates
+
+Each release has a version number, such as 1.0, followed by a build number in brackets. The [releases page](https://github.com/spotdgtl/xdj-1000mk2-plus/releases) lists every version with what changed in it, newest first, and [CHANGELOG.md](CHANGELOG.md) holds the same list.
+
+To see which version you downloaded, look at the patcher's file name, or run it with `--version`:
+
+```
+python3 ~/Downloads/xdj-patch-1.0.py --version
+```
+
+The patcher also prints its version each time it runs.
+
+To update to a newer version, download the new patcher and repeat the install steps with the same official `XDJ1KMK2.UPD` file. There is no need to go back to the stock firmware first.
+
+To be told about new versions, open the **Watch** menu at the top of this page on GitHub, choose **Custom** and tick **Releases**.
 
 ## How to go back to the stock firmware
 

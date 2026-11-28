@@ -10,6 +10,7 @@ Needs python3 and a C compiler (both come with Apple's Command Line Tools: xcode
 """
 import base64, binascii, hashlib, os, shutil, subprocess, sys, tempfile, zlib
 
+VERSION = "1.0"
 BUILD = "179"
 STOCK_UPD_SHA = "6fd2a5002b297b86fb8a5931d3debf1b607ff6abaf9d49cd737d3a530002dbcd"
 STOCK_IMG_SHA = "46aaaed98179157c523cd2797ecd3223862387a8baec21c9d4dffba87a1237df"
@@ -226,10 +227,13 @@ def patch(src):
 
 
 def main(argv):
+    if len(argv) == 2 and argv[1] in ("-V", "--version"):
+        print("XDJ-1000MK2 Plus %s (build %s)" % (VERSION, BUILD))
+        return 0
     if len(argv) != 2 or argv[1] in ("-h", "--help"):
         print(__doc__)
         return 2
-    print("XDJ-1000MK2 Plus patcher, build %s\n" % BUILD)
+    print("XDJ-1000MK2 Plus patcher, version %s (build %s)\n" % (VERSION, BUILD))
     try:
         patch(argv[1])
     except Stop as e:
