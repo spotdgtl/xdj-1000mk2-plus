@@ -128,8 +128,8 @@ No firmware is provided here. You download the official firmware from AlphaTheta
 You need a Mac, a USB stick formatted as FAT32, and an XDJ-1000MK2.
 
 1. Download the official **v1.45** firmware from the [XDJ-1000MK2 Firmware page](https://support.alphatheta.com/en-US/articles/4404821857945) and unzip it. You will have a file named `XDJ1KMK2.UPD`.
-2. Download the patcher, [`xdj-patch-1.0.py`](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/download/v1.0/xdj-patch-1.0.py). The number in its name is the version it installs.
-3. Open Terminal and run the patcher on the firmware file:
+2. Download the patcher from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is the file named `xdj-patch-` followed by the version number, for example `xdj-patch-1.0.py`.
+3. Open Terminal and run the patcher on the firmware file, using the name of the file you downloaded:
 
    ```
    python3 ~/Downloads/xdj-patch-1.0.py ~/Downloads/XDJ1KMK2.UPD
