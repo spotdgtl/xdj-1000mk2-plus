@@ -108,7 +108,7 @@ Several items on screen can be tapped directly.
 |---|---|
 | Time | Switches between remaining and elapsed time |
 | Tempo range | Changes the tempo range (with TAP TEMPO BOX on) |
-| BPM | Shows more or less detail |
+| BPM | Switches between one decimal place (128.0) and two (128.00) |
 | Key | Key sync on or off |
 | Top of the screen | Second player's waveform or phase meters |
 | Sort name in a list | Reverses the list |
