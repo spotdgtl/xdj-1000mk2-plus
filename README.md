@@ -34,7 +34,13 @@ The waveform uses more of the screen and scrolls smoothly.
 
 ### Beat jump, beat loop and hot cues on one page
 
-The PERFORM page holds all three, so there is no need to switch between pad modes. Beat jump has clear back and forward controls and works over longer distances while a loop is playing.
+The PERFORM page holds all three at once, so there is no need to switch between pad modes. All eight hot cues are visible together.
+
+### Expanded beat jump and beat loop
+
+Beat jump has its own row of pads, from 1 to 32 beats, with clear back and forward controls. A playing loop can be moved by up to 32 beats, where the stock player stops at 4.
+
+Beat loop gains a 1/4-beat loop, for a range of 1/4 to 32 beats.
 
 ### BPM, key and length together in every track list
 
