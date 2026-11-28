@@ -117,7 +117,7 @@ Then update the player, following the official [Firmware Update Guide](https://s
 4. Wait for the progress bar to finish, about three minutes. Do not turn the power off during the update.
 5. When the screen says the update is completed, turn the player off, remove the stick and turn it on again.
 
-Repeat for each player. The linked features need the redesign on both players.
+Repeat for each player.
 
 ## How to go back to the stock firmware
 
