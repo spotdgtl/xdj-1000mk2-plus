@@ -139,6 +139,10 @@ Copy your original `XDJ1KMK2.UPD` (the file you downloaded from AlphaTheta) to t
 
 Key shift and the 3-band waveform build on work from the [XDJ Mod Studio](https://github.com/inter55/xdj-mod-studio) project (MIT License, copyright (c) 2026 XDJ-700 Mods contributors).
 
+## License
+
+XDJ-1000MK2 Plus is released under the [MIT License](LICENSE). The license covers this project's own work only, not Pioneer DJ / AlphaTheta firmware.
+
 ## Please note
 
 This changes the firmware of your player and is done at your own risk. It is an independent project and is not affiliated with, or supported by, Pioneer DJ or AlphaTheta.
