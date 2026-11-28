@@ -24,6 +24,14 @@ Both waveforms use the same scale and follow the same zoom, so when the two trac
 
 A small read-out shows how far apart the two players are. It is there for the last fine adjustments, when the difference is too small to see in the waveforms but can still be heard.
 
+### Phase meters
+
+The stock player's two phase meters are still there, restyled to match. The band at the top of the deck screen can show the second player's waveform or either phase meter; choose one on the SHORTCUT page, or tap the top of the screen to switch.
+
+| Second player's waveform | Phase meter, type 1 | Phase meter, type 2 |
+|---|---|---|
+| ![Second player's waveform](img/phase-waveform.png) | ![Phase meter type 1](img/phase-type1.png) | ![Phase meter type 2](img/phase-type2.png) |
+
 ### Key sync
 
 Tapping the key shifts your track to the nearest key that works with the track on the linked player. Tapping it again returns the track to its original key.
