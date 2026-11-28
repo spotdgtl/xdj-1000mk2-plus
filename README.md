@@ -18,7 +18,7 @@ The track playing on the linked player appears above your own, along with its BP
 
 ### Beat alignment read-out
 
-A small read-out shows how far apart the two players are, for fine adjustments that are too small to see in the waveforms. Tapping the top of the screen switches between the second player's waveform and the phase meters.
+A small read-out shows how far apart the two players are, for fine adjustments that are too small to see in the waveforms.
 
 ### Key sync
 
@@ -30,31 +30,19 @@ The key display always shows what you are hearing, and its colour tells you whet
 
 ### Wider, smoother waveform
 
-The waveform is wider and scrolls smoothly, and comes in three colour styles. Hot cues, memory cues and loops are marked directly on it.
-
-### Countdown to the next cue
-
-A countdown shows how many bars remain until the next cue.
-
-### Tempo master highlight
-
-When your player is the tempo master, its BPM and MASTER button turn amber, so the master is easy to spot at a glance.
+The waveform uses more of the screen and scrolls smoothly.
 
 ### Beat jump, beat loop and hot cues on one page
 
-The PERFORM page holds all three, so there is no need to switch between pad modes. Beat jump has clear back and forward controls and works over longer distances while a loop is playing. Hot cue pads take the colour of their cue.
+The PERFORM page holds all three, so there is no need to switch between pad modes. Beat jump has clear back and forward controls and works over longer distances while a loop is playing.
 
-### BPM, key and length in every track list
+### BPM, key and length together in every track list
 
-Every track shows its BPM, key and length. Keys that work with the track on the linked player are highlighted in green.
+Every track shows its BPM, key and length side by side, without choosing which one to display.
 
-### Played tracks marked
+### Faster lists with reversible sorting
 
-Tracks you have already played are marked in the list, so they are easy to skip.
-
-### Faster browsing
-
-Lists load faster. Tapping the sort name at the top reverses the order, and holding and turning the browse knob jumps through the list by letter.
+Lists load faster, and tapping the sort name at the top reverses the order.
 
 ### Touch shortcuts
 
@@ -62,7 +50,6 @@ Several items on screen can be tapped directly.
 
 | Tap | Result |
 |---|---|
-| Time | Remaining or elapsed time |
 | Tempo range | Changes the tempo range |
 | BPM | Shows more or less detail |
 | Key | Key sync on or off |
