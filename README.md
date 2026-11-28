@@ -1,6 +1,6 @@
 # XDJ-1000MK2 UI Redesign
 
-A replacement interface for the Pioneer XDJ-1000MK2 touch screen. It redraws every screen of the player and adds a view of the other deck, key sync, a single-page performance layout and a faster browser.
+A replacement interface for the Pioneer XDJ-1000MK2 touch screen. It gives the player a new look and adds features the stock player does not have, including a view of the second player's waveform, key sync and a single-page performance layout.
 
 ## Before and after
 
@@ -10,37 +10,53 @@ A replacement interface for the Pioneer XDJ-1000MK2 touch screen. It redraws eve
 | ![Stock PERFORM screen](img/stock-perform.png) | ![Redesigned PERFORM page](img/perform.png) |
 | ![Stock track list](img/stock-browse.png) | ![Redesigned track list](img/browse-list.png) |
 
-## Deck screen
+## Features
 
-The waveform is wider and scrolls smoothly, and can be shown in three colour styles. Hot cues, memory cues and loops are marked directly on it, and a countdown shows how many bars remain until the next cue.
+### Second player's waveform on screen
 
-When the deck is the tempo master, its BPM and MASTER button are highlighted in amber, so the master is easy to spot at a glance.
+The track playing on the linked player appears above your own, along with its BPM, key and SYNC status. Both waveforms use the same scale, so when the two tracks are in time their beats line up on screen.
 
-## Other deck
+### Beat alignment read-out
 
-The track playing on the other player is shown above your own, along with its BPM, key and SYNC status. The two waveforms are drawn to the same scale, so when the decks are in time their beats line up on screen.
+A small read-out shows how far apart the two players are, for fine adjustments that are too small to see in the waveforms. Tapping the top of the screen switches between the second player's waveform and the phase meters.
 
-A small read-out shows how far apart the two decks are, for fine adjustments that are too small to see in the waveforms. Tapping the top of the screen switches between the other deck's waveform and the phase meters.
+### Key sync
 
-## Key sync
+Tapping the key shifts your track to the nearest key that works with the track on the linked player. Tapping it again returns the track to its original key.
 
-Tapping the key shifts the deck to the nearest key that works with the track on the other deck. Tapping it again returns the track to its original key.
-
-The key display always shows what you are hearing, and its colour tells you whether the two decks are in compatible keys: green when they are, grey when they are not, and amber when something has changed and the match should be checked.
+The key display always shows what you are hearing, and its colour tells you whether the two tracks are in compatible keys: green when they are, grey when they are not, and amber when something has changed and the match should be checked.
 
 ![Key display states](img/keysync.png)
 
-## PERFORM page
+### Wider, smoother waveform
 
-Beat jump, beat loop and hot cues are all on one page, so there is no need to switch between pad modes. Beat jump has clear back and forward controls and works over longer distances while a loop is playing. Hot cue pads take the colour of their cue.
+The waveform is wider and scrolls smoothly, and comes in three colour styles. Hot cues, memory cues and loops are marked directly on it.
 
-## Browsing
+### Countdown to the next cue
 
-Every track shows its BPM, key and length. Keys that work with the track on the other deck are highlighted in green, and tracks you have already played are marked so they are easy to skip.
+A countdown shows how many bars remain until the next cue.
 
-Lists load faster, and tapping the sort name at the top reverses the order. Holding and turning the browse knob jumps through the list by letter.
+### Tempo master highlight
 
-## Touch shortcuts
+When your player is the tempo master, its BPM and MASTER button turn amber, so the master is easy to spot at a glance.
+
+### Beat jump, beat loop and hot cues on one page
+
+The PERFORM page holds all three, so there is no need to switch between pad modes. Beat jump has clear back and forward controls and works over longer distances while a loop is playing. Hot cue pads take the colour of their cue.
+
+### BPM, key and length in every track list
+
+Every track shows its BPM, key and length. Keys that work with the track on the linked player are highlighted in green.
+
+### Played tracks marked
+
+Tracks you have already played are marked in the list, so they are easy to skip.
+
+### Faster browsing
+
+Lists load faster. Tapping the sort name at the top reverses the order, and holding and turning the browse knob jumps through the list by letter.
+
+### Touch shortcuts
 
 Several items on screen can be tapped directly.
 
@@ -50,7 +66,7 @@ Several items on screen can be tapped directly.
 | Tempo range | Changes the tempo range |
 | BPM | Shows more or less detail |
 | Key | Key sync on or off |
-| Top of the screen | Other deck's waveform or phase meters |
+| Top of the screen | Second player's waveform or phase meters |
 | Sort name in a list | Reverses the list |
 
 ---
