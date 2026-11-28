@@ -56,7 +56,7 @@ The PERFORM page holds all three at once, so there is no need to switch between 
 
 Beat jump has its own row of pads, from 1 to 32 beats, with clear back and forward controls. A playing loop can be moved by up to 32 beats, where the stock player stops at 4.
 
-Beat loop gains a 1/4-beat loop, for a range of 1/4 to 32 beats.
+Beat loop runs from 1/4 beat to 32 beats, where the stock player offers 1/2 to 16.
 
 ### BPM, key and length together in every track list
 
@@ -76,7 +76,13 @@ Lists appear faster when you browse. Tapping the sort name at the top of a list 
 
 ### TAP TEMPO BOX
 
-With TAP TEMPO BOX switched on, tapping the tempo range on screen steps through ±6, ±10, ±16 and WIDE. The switch is on the shortcut page and is remembered when the player is turned off.
+With TAP TEMPO BOX switched on, tapping the tempo range on screen steps through ±6, ±10, ±16 and WIDE. The switch is on the SHORTCUT page and is remembered when the player is turned off.
+
+### SHORTCUT page
+
+Pressing the SHORTCUT button opens one page with the settings you are most likely to change during a set: the waveform colour (BLUE, RGB or 3-BAND), the phase meter type, the beat alignment read-out, TAP TEMPO BOX, hot cue auto load and the quantize beat value. On the right are direct jumps to the track list, playlists, search and matching tracks.
+
+![SHORTCUT page](img/shortcut.png)
 
 ### Touch shortcuts
 
