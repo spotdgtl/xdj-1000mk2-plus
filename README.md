@@ -32,6 +32,12 @@ The key display always shows what you are hearing, and its colour tells you whet
 
 ![Key display states](img/keysync.png)
 
+### Key shift
+
+You can change the key of a track by hand, one semitone at a time, up to six semitones up or down, without changing its tempo. Hold **TIME MODE / AUTO CUE** and press a **TRACK SEARCH** button: forward raises the key, back lowers it. Holding TIME MODE and pressing **MASTER TEMPO** returns the track to its original key.
+
+Key shift works while MASTER TEMPO is on. The amount of shift is shown in amber after the key, for example "Am +2", so you always know when a track is not playing in its original key.
+
 ### Wider, smoother waveform
 
 The waveform uses more of the screen, so you see further ahead in the track, and it scrolls smoothly.
@@ -122,6 +128,10 @@ Repeat for each player.
 ## How to go back to the stock firmware
 
 Copy your original `XDJ1KMK2.UPD` (the file you downloaded from AlphaTheta) to the USB stick, replacing the patched one, and update the player again with exactly the same steps. The player returns to the official v1.45 firmware.
+
+## Credits
+
+Key shift and the 3-band waveform build on work from the [XDJ Mod Studio](https://github.com/inter55/xdj-mod-studio) project (MIT License, copyright (c) 2026 XDJ-700 Mods contributors).
 
 ## Please note
 
