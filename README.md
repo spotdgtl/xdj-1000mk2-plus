@@ -102,16 +102,16 @@ Pressing the SHORTCUT button opens one page with the settings you are most likel
 
 ### Touch shortcuts
 
-Several items on screen can be tapped directly.
+Several items on screen respond to a tap, so you can change them without opening a menu.
 
-| Tap | Result |
+| Tap this | What happens |
 |---|---|
-| Time | Switches between remaining and elapsed time |
-| Tempo range | Changes the tempo range (with TAP TEMPO BOX on) |
-| BPM | Switches between one decimal place (128.0) and two (128.00) |
-| Key | Key sync on or off |
-| Top of the screen | Second player's waveform or phase meters |
-| Sort name in a list | Reverses the list |
+| The time display | Switches between the time remaining and the time played |
+| The tempo range (±10) | Steps to the next tempo range: ±6, ±10, ±16, WIDE. TAP TEMPO BOX must be switched on in the SHORTCUT page |
+| The BPM | Switches the BPM between one decimal place (128.0) and two (128.00) |
+| The key | Turns key sync on, which shifts your track to a key that works with the second player's track. Tap again to return to the original key |
+| The band at the top of the deck screen | Steps through its three views: the second player's waveform, phase meter type 1 and phase meter type 2 |
+| The sort name at the top of a track list | Reverses the order of the list, for example highest BPM first |
 
 ### Start-up screen
 
