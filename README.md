@@ -14,27 +14,37 @@ A replacement interface for the Pioneer XDJ-1000MK2 touch screen. It gives the p
 
 ### Second player's waveform on screen
 
-The track playing on the linked player appears above your own, along with its BPM, key and SYNC status. Both waveforms use the same scale, so when the two tracks are in time their beats line up on screen.
+The track playing on the linked player appears in a band above your own waveform, along with its BPM, key and SYNC status. You can see what the other player is doing without looking across at it.
+
+Both waveforms use the same scale and follow the same zoom, so when the two tracks are in time their beats line up on screen, and when they drift apart you can see it happen.
+
+![Deck screen with the second player's waveform above](img/deck.png)
 
 ### Beat alignment read-out
 
-A small read-out shows how far apart the two players are, for fine adjustments that are too small to see in the waveforms.
+A small read-out shows how far apart the two players are. It is there for the last fine adjustments, when the difference is too small to see in the waveforms but can still be heard.
 
 ### Key sync
 
 Tapping the key shifts your track to the nearest key that works with the track on the linked player. Tapping it again returns the track to its original key.
 
-The key display always shows what you are hearing, and its colour tells you whether the two tracks are in compatible keys: green when they are, grey when they are not, and amber when something has changed and the match should be checked.
+The key display always shows what you are hearing, and its colour tells you whether the two tracks are in compatible keys: green when they are, grey when they are not, and amber when something has changed, such as a new track on the other player, and the match should be checked.
 
 ![Key display states](img/keysync.png)
 
 ### Wider, smoother waveform
 
-The waveform uses more of the screen and scrolls smoothly.
+The waveform uses more of the screen, so you see further ahead in the track, and it scrolls smoothly.
+
+### 3-band waveform
+
+A third waveform style, 3-BAND, joins BLUE and RGB. It shows the bass, mids and highs of the track as separate layers, which makes kicks, vocals and breakdowns easier to tell apart. The style you choose applies to your own waveform and to the second player's waveform above it.
 
 ### Beat jump, beat loop and hot cues on one page
 
-The PERFORM page holds all three at once, so there is no need to switch between pad modes. All eight hot cues are visible together.
+The PERFORM page holds all three at once, so there is no need to switch between pad modes in the middle of a mix. All eight hot cues are visible together, each showing where in the track it sits.
+
+![PERFORM page](img/perform.png)
 
 ### Expanded beat jump and beat loop
 
@@ -44,11 +54,23 @@ Beat loop gains a 1/4-beat loop, for a range of 1/4 to 32 beats.
 
 ### BPM, key and length together in every track list
 
-Every track shows its BPM, key and length side by side, without choosing which one to display.
+Every track shows its BPM, key and length side by side, without choosing which one to display. The track that is loaded is highlighted, so you always know where you are in the list.
+
+![Track list](img/browse-list.png)
+
+### Track info beside the list
+
+The INFO page keeps the track list on screen and shows the details of the selected track next to it: BPM, key, length, artist, and how many hot cues and memory cues it has. You can check a track without leaving the list.
+
+![Track info beside the list](img/info.png)
 
 ### Faster lists with reversible sorting
 
-Lists load faster, and tapping the sort name at the top reverses the order.
+Lists appear faster when you browse. Tapping the sort name at the top of a list reverses its order, for example to see the highest BPM first.
+
+### TAP TEMPO BOX
+
+With TAP TEMPO BOX switched on, tapping the tempo range on screen steps through ±6, ±10, ±16 and WIDE. The switch is on the shortcut page and is remembered when the player is turned off.
 
 ### Touch shortcuts
 
@@ -56,12 +78,55 @@ Several items on screen can be tapped directly.
 
 | Tap | Result |
 |---|---|
-| Tempo range | Changes the tempo range |
+| Time | Switches between remaining and elapsed time |
+| Tempo range | Changes the tempo range (with TAP TEMPO BOX on) |
 | BPM | Shows more or less detail |
 | Key | Key sync on or off |
 | Top of the screen | Second player's waveform or phase meters |
 | Sort name in a list | Reverses the list |
 
+### Start-up screen
+
+The start-up screen is a single white Pioneer DJ logo on black.
+
+![Start-up screen](img/boot.png)
+
+## How to install
+
+No firmware is provided here. You download the official firmware from AlphaTheta yourself, and a small patcher turns it into the redesign on your own Mac.
+
+You need a Mac, a USB stick formatted as FAT32, and an XDJ-1000MK2.
+
+1. Download the official **v1.45** firmware from the [XDJ-1000MK2 Firmware page](https://support.alphatheta.com/en-US/articles/4404821857945) and unzip it. You will have a file named `XDJ1KMK2.UPD`.
+2. Download [`xdj-patch.py`](xdj-patch.py) from this page.
+3. Open Terminal and run the patcher on the firmware file:
+
+   ```
+   python3 ~/Downloads/xdj-patch.py ~/Downloads/XDJ1KMK2.UPD
+   ```
+
+   The first time, macOS may offer to install Apple's Command Line Tools. Accept, then run the command again.
+4. The patcher checks your file, and writes the new firmware to a folder named `XDJ1KMK2-redesign` next to it. Your original file is left untouched; keep it, as it is how you go back.
+5. Copy `XDJ1KMK2.UPD` from the `XDJ1KMK2-redesign` folder to the top level of the USB stick. Do not rename it.
+
+Then update the player, following the official [Firmware Update Guide](https://support.alphatheta.com/en-US/articles/4413945754649):
+
+1. Turn the player off and disconnect everything from it: USB stick, LINK cable and computer.
+2. Hold **IN** and **RELOOP/EXIT** and turn the power on.
+3. When the screen asks for a USB storage device, release the buttons and insert the stick.
+4. Wait for the progress bar to finish, about three minutes. Do not turn the power off during the update.
+5. When the screen says the update is completed, turn the player off, remove the stick and turn it on again.
+
+Repeat for each player. The linked features need the redesign on both players.
+
+## How to go back to the stock firmware
+
+Copy your original `XDJ1KMK2.UPD` (the file you downloaded from AlphaTheta) to the USB stick, replacing the patched one, and update the player again with exactly the same steps. The player returns to the official v1.45 firmware.
+
+## Please note
+
+This changes the firmware of your player and is done at your own risk. It is an independent project and is not affiliated with, or supported by, Pioneer DJ or AlphaTheta.
+
 ---
 
-This is an independent project and is not affiliated with Pioneer DJ or AlphaTheta. No firmware files are provided. Screenshots were captured in an emulator.
+Screenshots were captured in an emulator.
