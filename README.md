@@ -1,14 +1,14 @@
-# XDJ-1000MK2 UI Redesign
+# XDJ-1000MK2 Plus
 
-A replacement interface for the Pioneer XDJ-1000MK2 touch screen. It gives the player a new look and adds features the stock player does not have, including a view of the second player's waveform, key sync and a single-page performance layout.
+Enhanced firmware for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have, including a view of the second player's waveform, key sync and a single-page performance layout.
 
 ## Before and after
 
-| Stock | Redesign |
+| Stock | Plus |
 |---|---|
-| ![Stock deck screen](img/stock-deck.png) | ![Redesigned deck screen](img/deck.png) |
-| ![Stock PERFORM screen](img/stock-perform.png) | ![Redesigned PERFORM page](img/perform.png) |
-| ![Stock track list](img/stock-browse.png) | ![Redesigned track list](img/browse-list.png) |
+| ![Stock deck screen](img/stock-deck.png) | ![New deck screen](img/deck.png) |
+| ![Stock PERFORM screen](img/stock-perform.png) | ![New PERFORM page](img/perform.png) |
+| ![Stock track list](img/stock-browse.png) | ![New track list](img/browse-list.png) |
 
 ## Features
 
@@ -93,7 +93,7 @@ The start-up screen is a single white Pioneer DJ logo on black.
 
 ## How to install
 
-No firmware is provided here. You download the official firmware from AlphaTheta yourself, and a small patcher turns it into the redesign on your own Mac.
+No firmware is provided here. You download the official firmware from AlphaTheta yourself, and a small patcher turns it into XDJ-1000MK2 Plus on your own Mac.
 
 You need a Mac, a USB stick formatted as FAT32, and an XDJ-1000MK2.
 
@@ -106,8 +106,8 @@ You need a Mac, a USB stick formatted as FAT32, and an XDJ-1000MK2.
    ```
 
    The first time, macOS may offer to install Apple's Command Line Tools. Accept, then run the command again.
-4. The patcher checks your file, and writes the new firmware to a folder named `XDJ1KMK2-redesign` next to it. Your original file is left untouched; keep it, as it is how you go back.
-5. Copy `XDJ1KMK2.UPD` from the `XDJ1KMK2-redesign` folder to the top level of the USB stick. Do not rename it.
+4. The patcher checks your file, and writes the new firmware to a folder named `XDJ1KMK2-plus` next to it. Your original file is left untouched; keep it, as it is how you go back.
+5. Copy `XDJ1KMK2.UPD` from the `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
 Then update the player, following the official [Firmware Update Guide](https://support.alphatheta.com/en-US/articles/4413945754649):
 

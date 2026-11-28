@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""XDJ-1000MK2 UI Redesign patcher.
+"""XDJ-1000MK2 Plus patcher.
 
     python3 xdj-patch.py /path/to/XDJ1KMK2.UPD
 
 Give it the official v1.45 update file for the XDJ-1000MK2 (downloaded from Pioneer DJ).
-It writes the redesign's update file into a new folder next to it and leaves your file untouched.
+It writes the XDJ-1000MK2 Plus update file into a new folder next to it and leaves your file untouched.
 It contains no Pioneer DJ firmware: only the differences, which are useless without the official file.
 Needs python3 and a C compiler (both come with Apple's Command Line Tools: xcode-select --install).
 """
@@ -15,7 +15,7 @@ STOCK_UPD_SHA = "6fd2a5002b297b86fb8a5931d3debf1b607ff6abaf9d49cd737d3a530002dbc
 STOCK_IMG_SHA = "46aaaed98179157c523cd2797ecd3223862387a8baec21c9d4dffba87a1237df"
 NEW_IMG_SHA = "3b874f1879d110b1f661b076914a2d8213c1b17626743ca579892af3090d0cbb"
 NEW_UPD_SHA = "5e88b81fa23fe1e02091ff7e9dd344257ae6c93e33bcca526546b57c90283299"
-OUT_DIR, OUT_NAME = "XDJ1KMK2-redesign", "XDJ1KMK2.UPD"
+OUT_DIR, OUT_NAME = "XDJ1KMK2-plus", "XDJ1KMK2.UPD"
 SEG_ADDR, SEG_PREFIX, HDR_LEN = 0x3FFE0, 0x20, 32
 
 LZSS_C = r'''
@@ -151,7 +151,7 @@ def patch(src):
     except OSError as e:
         raise Stop("could not read it (%s)." % e.strerror)
     if sha(raw) == NEW_UPD_SHA:
-        raise Stop("this file is already the redesign, build %s." % BUILD)
+        raise Stop("this file is already XDJ-1000MK2 Plus, build %s." % BUILD)
     if sha(raw) != STOCK_UPD_SHA:
         raise Stop("NOT official v1.45\nDownload the v1.45 update for the XDJ-1000MK2 from Pioneer DJ's support site\n"
                    "and try again.")
@@ -176,7 +176,7 @@ def patch(src):
             raise Stop("the unpacked program is not what was expected.")
         print("done")
 
-        step("Applying the redesign")
+        step("Applying the changes")
         delta = zlib.decompress(base64.b85decode(PATCH))
         if len(delta) != len(img):
             raise Stop("the patch data is damaged. Download this patcher again.")
@@ -229,7 +229,7 @@ def main(argv):
     if len(argv) != 2 or argv[1] in ("-h", "--help"):
         print(__doc__)
         return 2
-    print("XDJ-1000MK2 UI Redesign patcher, build %s\n" % BUILD)
+    print("XDJ-1000MK2 Plus patcher, build %s\n" % BUILD)
     try:
         patch(argv[1])
     except Stop as e:
