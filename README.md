@@ -1,6 +1,14 @@
 # XDJ-1000MK2 Plus
 
-Enhanced firmware for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have, including a view of the second player's waveform, key sync and a single-page performance layout.
+Enhanced firmware for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have:
+
+- The second player's waveform on your screen, so you can see whether two tracks are lined up
+- Key sync and key shift
+- Beat jump, beat loop and all eight hot cues on one PERFORM page
+- Longer beat jumps and a wider range of loops
+- A 3-band waveform
+- BPM, key and length together in every track list, with faster browsing
+- A SHORTCUT page for the settings you change most
 
 ## Before and after
 
