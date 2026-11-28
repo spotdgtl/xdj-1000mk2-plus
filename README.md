@@ -28,11 +28,9 @@ A small read-out shows how far apart the two players are. It is there for the la
 
 The top of the deck screen has three views. Choose one on the SHORTCUT page.
 
-| | |
-|---|---|
-| **Type 1** | ![Phase meter type 1](img/phase-type1.png) |
-| **Type 2** | ![Phase meter type 2](img/phase-type2.png) |
-| **Type 3** | ![Phase meter type 3](img/phase-type3.png) |
+| Type 1 | Type 2 | Type 3 |
+|:---:|:---:|:---:|
+| <img src="img/phase-meter-1.png" width="270" alt="Phase meter type 1"> | <img src="img/phase-meter-2.png" width="270" alt="Phase meter type 2"> | <img src="img/phase-meter-3.png" width="270" alt="Phase meter type 3"> |
 
 ### Key sync
 
