@@ -26,11 +26,13 @@ A small read-out shows how far apart the two players are. It is there for the la
 
 ### Phase meters
 
-The stock player's two phase meters are still there, restyled to match. The band at the top of the deck screen can show the second player's waveform or either phase meter; choose one on the SHORTCUT page, or tap the top of the screen to switch.
+The top of the deck screen has three views. Choose one on the SHORTCUT page.
 
-| Second player's waveform | Phase meter, type 1 | Phase meter, type 2 |
-|---|---|---|
-| ![Second player's waveform](img/phase-waveform.png) | ![Phase meter type 1](img/phase-type1.png) | ![Phase meter type 2](img/phase-type2.png) |
+| | |
+|---|---|
+| **Type 1** | ![Phase meter type 1](img/phase-type1.png) |
+| **Type 2** | ![Phase meter type 2](img/phase-type2.png) |
+| **Type 3** | ![Phase meter type 3: the second player's waveform](img/phase-type3.png) |
 
 ### Key sync
 
