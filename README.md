@@ -32,7 +32,7 @@ The top of the deck screen has three views. Choose one on the SHORTCUT page.
 |---|---|
 | **Type 1** | ![Phase meter type 1](img/phase-type1.png) |
 | **Type 2** | ![Phase meter type 2](img/phase-type2.png) |
-| **Type 3** | ![Phase meter type 3: the second player's waveform](img/phase-type3.png) |
+| **Type 3** | ![Phase meter type 3](img/phase-type3.png) |
 
 ### Key sync
 
