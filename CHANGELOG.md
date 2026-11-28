@@ -1,7 +1,5 @@
 # What's new
 
-Every release of XDJ-1000MK2 Plus, newest first. Each one is built on the official v1.45 firmware.
-
 ## 1.0 (build 179), 28 November 2026
 
 The first release.
