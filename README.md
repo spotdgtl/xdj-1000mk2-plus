@@ -1,6 +1,9 @@
 # XDJ-1000MK2 Plus
 
-**Current version: 1.0 (build 179)**, released 28 November 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+**Current version: 1.0.1 (build 179)**, released 29 November 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+
+> [!IMPORTANT]
+> **Early testers: going back to the stock firmware.** If you updated with your original `XDJ1KMK2.UPD` to go back to stock and the player stayed on XDJ-1000MK2 Plus, your USB stick was not the problem: our instructions were wrong. The player skips a file of the same version as the one it runs, so nothing was written. Download patcher 1.0.1 from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and follow [How to go back to the stock firmware](#how-to-go-back-to-the-stock-firmware). If you want to stay on Plus, there is nothing to do: 1.0.1 makes the same build 179.
 
 Enhanced firmware for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have:
 
@@ -128,11 +131,11 @@ No firmware is provided here. You download the official firmware from AlphaTheta
 You need a Mac, a USB stick formatted as FAT32, and an XDJ-1000MK2.
 
 1. Download the official **v1.45** firmware from the [XDJ-1000MK2 Firmware page](https://support.alphatheta.com/en-US/articles/4404821857945) and unzip it. You will have a file named `XDJ1KMK2.UPD`.
-2. Download the patcher from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is the file named `xdj-patch-` followed by the version number, for example `xdj-patch-1.0.py`.
+2. Download the patcher from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is the file named `xdj-patch-` followed by the version number, for example `xdj-patch-1.0.1.py`.
 3. Open Terminal and run the patcher on the firmware file, using the name of the file you downloaded:
 
    ```
-   python3 ~/Downloads/xdj-patch-1.0.py ~/Downloads/XDJ1KMK2.UPD
+   python3 ~/Downloads/xdj-patch-1.0.1.py ~/Downloads/XDJ1KMK2.UPD
    ```
 
    The first time, macOS may offer to install Apple's Command Line Tools. Accept, then run the command again.
@@ -156,7 +159,7 @@ Each release has a version number, such as 1.0, followed by a build number in br
 To see which version you downloaded, look at the patcher's file name, or run it with `--version`:
 
 ```
-python3 ~/Downloads/xdj-patch-1.0.py --version
+python3 ~/Downloads/xdj-patch-1.0.1.py --version
 ```
 
 The patcher also prints its version each time it runs.
@@ -167,7 +170,26 @@ To be told about new versions, open the **Watch** menu at the top of this page o
 
 ## How to go back to the stock firmware
 
-Copy your original `XDJ1KMK2.UPD` (the file you downloaded from AlphaTheta) to the USB stick, replacing the patched one, and update the player again with exactly the same steps. The player returns to the official v1.45 firmware.
+The patcher makes the file that takes your player back to the official v1.45 firmware. You need patcher 1.0.1 or newer and your original `XDJ1KMK2.UPD`, the file you downloaded from AlphaTheta.
+
+1. Download the patcher from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) if you have an older one.
+2. Open Terminal and run the patcher with `--revert` in front of your original file:
+
+   ```
+   python3 ~/Downloads/xdj-patch-1.0.1.py --revert ~/Downloads/XDJ1KMK2.UPD
+   ```
+
+   It writes the file to a folder named `XDJ1KMK2-revert` next to your original, which is left untouched. This takes a second.
+3. Copy `XDJ1KMK2.UPD` from the `XDJ1KMK2-revert` folder to the top level of the USB stick, replacing the one that is there. Do not rename it.
+4. Update the player with the same steps as when you installed. When it is done, the player starts with the official v1.45 firmware.
+
+Repeat for each player. To install XDJ-1000MK2 Plus again later, follow the install steps as usual.
+
+### Why your original file is not enough
+
+The player only rewrites its firmware when the file on the stick has a newer version than the one it runs, or when the file is marked to be installed anyway. XDJ-1000MK2 Plus is built on v1.45, so a player running it reads your original file as the same version and skips it. Nothing is written, whichever USB stick you use. The Plus file carries that mark, which is how it went in over v1.45.
+
+`--revert` puts the same mark on a copy of your original file: one character in its header, and the checksum that covers it. The firmware inside is AlphaTheta's v1.45, byte for byte.
 
 ## Credits
 

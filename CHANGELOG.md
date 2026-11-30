@@ -1,5 +1,10 @@
 # What's new
 
+## 1.0.1 (build 179), 29 November 2026
+
+- The patcher can now make the file that takes a player back to the official v1.45 firmware: run it with `--revert` on your original `XDJ1KMK2.UPD`. Updating with the original file on its own does not work, because the player skips a file of the version it already runs. See [How to go back to the stock firmware](README.md#how-to-go-back-to-the-stock-firmware).
+- The firmware the patcher makes is unchanged: XDJ-1000MK2 Plus build 179, the same as 1.0. There is no need to install it again.
+
 ## 1.0 (build 179), 28 November 2026
 
 The first release.

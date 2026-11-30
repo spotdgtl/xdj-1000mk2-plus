@@ -2,21 +2,26 @@
 """XDJ-1000MK2 Plus patcher.
 
     python3 xdj-patch.py /path/to/XDJ1KMK2.UPD
+    python3 xdj-patch.py --revert /path/to/XDJ1KMK2.UPD
 
 Give it the official v1.45 update file for the XDJ-1000MK2 (downloaded from Pioneer DJ).
 It writes the XDJ-1000MK2 Plus update file into a new folder next to it and leaves your file untouched.
+With --revert it writes the file that puts a player back on the official v1.45 firmware instead.
 It contains no Pioneer DJ firmware: only the differences, which are useless without the official file.
-Needs python3 and a C compiler (both come with Apple's Command Line Tools: xcode-select --install).
+Needs python3 and a C compiler (both come with Apple's Command Line Tools: xcode-select --install);
+--revert needs python3 only.
 """
 import base64, binascii, hashlib, os, shutil, subprocess, sys, tempfile, zlib
 
-VERSION = "1.0"
+VERSION = "1.0.1"
 BUILD = "179"
 STOCK_UPD_SHA = "6fd2a5002b297b86fb8a5931d3debf1b607ff6abaf9d49cd737d3a530002dbcd"
 STOCK_IMG_SHA = "46aaaed98179157c523cd2797ecd3223862387a8baec21c9d4dffba87a1237df"
 NEW_IMG_SHA = "3b874f1879d110b1f661b076914a2d8213c1b17626743ca579892af3090d0cbb"
 NEW_UPD_SHA = "5e88b81fa23fe1e02091ff7e9dd344257ae6c93e33bcca526546b57c90283299"
+REVERT_UPD_SHA = "45aa56b45f888b4b80d156ae850bdaf9e554b4bd1e281edb8983f112c167f3b1"
 OUT_DIR, OUT_NAME = "XDJ1KMK2-plus", "XDJ1KMK2.UPD"
+REVERT_DIR = "XDJ1KMK2-revert"
 SEG_ADDR, SEG_PREFIX, HDR_LEN = 0x3FFE0, 0x20, 32
 
 LZSS_C = r'''
@@ -153,6 +158,9 @@ def patch(src):
         raise Stop("could not read it (%s)." % e.strerror)
     if sha(raw) == NEW_UPD_SHA:
         raise Stop("this file is already XDJ-1000MK2 Plus, build %s." % BUILD)
+    if sha(raw) == REVERT_UPD_SHA:
+        raise Stop("this is the revert file this patcher makes, not the official file.\n"
+                   "Use the XDJ1KMK2.UPD you downloaded from AlphaTheta.")
     if sha(raw) != STOCK_UPD_SHA:
         raise Stop("NOT official v1.45\nDownload the v1.45 update for the XDJ-1000MK2 from Pioneer DJ's support site\n"
                    "and try again.")
@@ -222,20 +230,86 @@ def patch(src):
         os.replace(part, out)
     print("\nWrote: %s" % out)
     print("\nNext: copy that file to an empty FAT32 USB stick and update the\n"
-          "player the usual way. To go back, update with your original file.")
+          "player the usual way. To go back to the official firmware later,\n"
+          "run this patcher with --revert on your original file.")
+    return out
+
+
+def revert(src):
+    """Writes the official file with '+' at byte 24 of its MAIN label and the MAIN block's CRC-16 written again.
+    The player skips an update file whose version is the same as the one it runs (1.45 for Plus too) unless
+    the label carries this mark; the Plus file has it, the official file does not. Nothing else changes: the
+    program, the boot loader and emergency updater records and the PANEL section stay AlphaTheta's bytes."""
+    step("Checking your file")
+    try:
+        with open(src, "rb") as f:
+            raw = f.read()
+    except OSError as e:
+        raise Stop("could not read it (%s)." % e.strerror)
+    if sha(raw) == REVERT_UPD_SHA:
+        raise Stop("this file is already the revert file.\nCopy it to the USB stick as it is.")
+    if sha(raw) == NEW_UPD_SHA:
+        raise Stop("this is the XDJ-1000MK2 Plus file.\n"
+                   "Use the original XDJ1KMK2.UPD you downloaded from AlphaTheta instead.")
+    if sha(raw) != STOCK_UPD_SHA:
+        raise Stop("NOT official v1.45\nDownload the v1.45 update for the XDJ-1000MK2 from Pioneer DJ's support site\n"
+                   "and try again.")
+    print("official v1.45, OK")
+    out_dir = os.path.join(os.path.dirname(os.path.abspath(src)), REVERT_DIR)
+    out = os.path.join(out_dir, OUT_NAME)
+    if os.path.exists(out):
+        with open(out, "rb") as f:
+            if sha(f.read()) == REVERT_UPD_SHA:
+                print("\nAlready done: %s is the revert file." % out)
+                return out
+        raise Stop("\n%s already exists and is a different file.\nMove it away and run this command again." % out)
+
+    step("Marking it for reinstall")
+    l1 = raw.index(b"\r\n")
+    l2 = raw.index(b"\r\n", l1 + 2)
+    main_off, main_len = l2 + 2, int(raw[:l1])
+    block = bytearray(raw[main_off:main_off + main_len - 2])
+    block[24] = ord("+")
+    block = bytes(block)
+    result = (raw[:main_off] + block + binascii.crc_hqx(block, 0).to_bytes(2, "little")
+              + raw[main_off + main_len:])
+    print("done")
+
+    step("Checking the result")
+    if len(result) != len(raw) or sha(result) != REVERT_UPD_SHA:
+        raise Stop("does NOT match the expected revert file.")
+    print("official v1.45, marked, OK")
+
+    os.makedirs(out_dir, exist_ok=True)
+    part = out + ".part"
+    with open(part, "wb") as f:
+        f.write(result)
+    with open(part, "rb") as f:
+        if sha(f.read()) != REVERT_UPD_SHA:
+            os.remove(part)
+            raise Stop("the file could not be written correctly.")
+    os.replace(part, out)
+    print("\nWrote: %s" % out)
+    print("\nNext: copy that file to an empty FAT32 USB stick and update the\n"
+          "player the usual way. It goes back to the official v1.45 firmware.")
     return out
 
 
 def main(argv):
-    if len(argv) == 2 and argv[1] in ("-V", "--version"):
+    args = argv[1:]
+    if args in (["-V"], ["--version"]):
         print("XDJ-1000MK2 Plus %s (build %s)" % (VERSION, BUILD))
         return 0
-    if len(argv) != 2 or argv[1] in ("-h", "--help"):
+    run = revert if "--revert" in args else patch
+    args = [a for a in args if a != "--revert"]
+    if len(args) != 1 or args[0].startswith("-"):
         print(__doc__)
         return 2
     print("XDJ-1000MK2 Plus patcher, version %s (build %s)\n" % (VERSION, BUILD))
+    if run is revert:
+        print("Making the file that puts the player back on the official v1.45 firmware.\n")
     try:
-        patch(argv[1])
+        run(args[0])
     except Stop as e:
         print(str(e))
         print("Nothing was written.")
