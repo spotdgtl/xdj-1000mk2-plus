@@ -194,6 +194,9 @@ First, download the official **v1.45** firmware from the [XDJ-1000MK2 Firmware p
 
 ### Option A: the Mac app
 
+> [!NOTE]
+> **Coming soon.** The Mac app will be added to the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) shortly. Until then, use option B.
+
 Needs macOS 12 or newer, on Apple silicon or Intel.
 
 1. Download `XDJ-Plus-Firmware-Patcher-1.1.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move **XDJ Plus Firmware Patcher** to your Applications folder.
