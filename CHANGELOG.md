@@ -4,7 +4,7 @@
 
 Install it as usual with patcher 1.1 and the same official `XDJ1KMK2.UPD`. There is no need to go back to stock first.
 
-### Mac app (coming soon)
+### Mac app
 
 - New: XDJ Plus Firmware Patcher, a Mac app that does what the Python script does without Terminal. Drop in your official file and click Patch Firmware File; it makes exactly the same file as the script
 - Your own start-up logo: choose an image and see it on a preview of the start-up screen before you patch. Tested in the emulator
