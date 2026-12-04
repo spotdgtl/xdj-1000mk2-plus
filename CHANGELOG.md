@@ -26,7 +26,7 @@ Install it as usual with patcher 1.2 and the same official `XDJ1KMK2.UPD`. There
 
 - ARTIST column in the track lists, beside the title
 - COLUMNS panel under MENU in a track list: switch ARTIST, BPM, KEY and TIME on or off; the other columns close up, and the choice is kept when the player is off
-- Larger list text, 16 px
+- Larger list text, 16 px. Track, album, artist and other names are in regular weight, like the artist column; only the categories (ARTIST, ALBUM, TRACK and the rest) stay bold
 - Album covers in the ALBUM list, also in an artist's albums and over LINK: each album shows its first track's cover; one without a cover keeps the disc
 - Scrolling redraws only the rows that change, and the screens no longer show an empty list or a stray word for a moment when you change level
 - After a jump through a list, the titles appear at once and the BPM, KEY and TIME of the whole page arrive together, rather than row by row. Loading a track never waits for the list
