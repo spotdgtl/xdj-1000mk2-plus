@@ -283,7 +283,7 @@ In the Mac or Windows app, before you patch, click **Choose Image…** or drop a
 - **A wide logo**, about three times as wide as it is tall or wider, such as 600 × 100, sits in the middle of the screen on black and fades in like the stock logo.
 - **Any other image fills the whole screen**, 800 × 480. An image of that size is used as it is; other sizes are scaled to fill the screen, and the parts that do not fit are cut off equally from both sides, as the preview shows. A full-screen picture appears at once, without the fade.
 
-Simple artwork with flat colours works best; transparent areas show as black. Photos and fine detail do not fit in the firmware: the app says so and writes nothing. Custom start-up images have been tested in the emulator only.
+Colours are simplified if needed to fit, so flat artwork looks cleanest; transparent areas show as black. A picture with too much detail to fit even when simplified is refused: the patcher says so and writes nothing. Custom start-up images have been tested in the emulator only.
 
 </details>
 
