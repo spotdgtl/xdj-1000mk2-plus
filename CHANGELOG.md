@@ -1,76 +1,50 @@
 # What's new
 
-## 1.1 (Build 223), 30 November 2026
+## 1.2, 4 December 2026
 
-Install it as usual with patcher 1.1 and the same official `XDJ1KMK2.UPD`. There is no need to go back to stock first.
+Install it as usual with patcher 1.2 and the same official `XDJ1KMK2.UPD`. There is no need to go back to stock first.
 
-### Mac app
+### USB sticks
 
-- New: XDJ Plus Firmware Patcher, a Mac app that does what the Python script does without Terminal. Drop in your official file and click Patch Firmware File; it makes exactly the same file as the script
-- Your own start-up logo: choose an image and see it on a preview of the start-up screen before you patch. Tested in the emulator
-- The Python script stays available, and is still the way to make a revert file for 1.0 and 1.0.1
-
-### Going back to stock
-
-- Your original `XDJ1KMK2.UPD` now takes the player back to the stock firmware, with no patcher needed. The update screen shows "MAIN Ver1.46 -> Ver1.45"; that is expected. See [How to go back to the stock firmware](README.md#how-to-go-back-to-the-stock-firmware)
-- UTILITY > VERSION No. shows "Ver 1.45+"
-- A player on 1.1 installs any update file, older versions included, so only use files you trust
-
-### TRACK FILTER and MY TAG
-
-- New TRACK FILTER page using the whole screen, with large buttons and a slim line along the bottom showing the loaded track
-- BPM: − and + steppers, or tap the number to type it on a keypad, the page's only pop-up
-- RANGE on the BPM row, from ±0 to ±10 %, with the exact BPM span shown
-- All 24 keys on screen, with the keys that mix with the chosen one outlined; rating and colour on the same page; MASTER PLAYER
-- One search after you pause instead of one per tap, so the page stays quick with large libraries
-- MATCHES shows the count in full, also above 999, and reads SEARCHING while a search is running
-- A tap on a star sets the rating once; it no longer jumps to five stars
-- New MY TAG page: all four categories side by side with lines between them, and an AND | OR switch for each
-- CLEAR button to switch every My Tag off in one tap
+- exFAT sticks and drives, as well as FAT32. Hot cues and memory points are saved to them as the stock player saves them to FAT32, and are kept after the stick is taken out. No limit on how many different tracks you load (tested with 5,000 in a row). Keep some free space on the stick: on a nearly full exFAT stick a hot cue save can fail. The stick you update from must still be FAT32
 
 ### Deck and PERFORM
 
-- Loop sizing with the rotary: hold TAG TRACK/REMOVE, turn to choose 1/4 to 32 beats, push to start or leave the loop; turning while looping resizes it
-- Instant vinyl release: in VINYL mode the track is back at speed the moment you let go of the jog or press PLAY. VINYL RELEASE (INSTANT | KNOB) on the SHORTCUT page
-- Larger time display, with A.HOT CUE / A.CUE at the left and MT under TEMPO
-- Hot cue pads darken while pressed
-- USB, LINK and rekordbox show the source in use with their light bar only
-- The loop size label appears only with a track loaded
-- Under rekordbox control over USB: beat jump pads and hot cues follow rekordbox, and the 32 beat loop pad, which rekordbox does not support, is greyed
-- Taps on the band at the top of the deck screen switch its view every time
+- Quick hot cue view: double-tap NEXT CUE to bring up pads A to H, with a slim position bar above them; double-tap it again to put them away. The track position strip works as on the stock player
+- The TRACK number is right for tracks loaded from far down a long list, also over LINK
+- The other player's remaining time in the title row, red in the last 30 seconds
+- With SYNC on, TEMPO shows the tempo you are playing at, and your slider's position in grey beneath it. It used to show a much larger figure
+- The tempo range badge in the stock player's colours: ±6 green, ±10 red, ±16 white, WIDE in red letters
+- NO TRACK LOADED in the track position strip when the deck is empty
+- EMERGENCY LOOP in a red bar under the track position strip
+- Error codes (E-xxxx) in an ERROR card in the style of the other screens
+- PERFORM: the band at the top on the same black as the waveform
+- A tap on the time or the TEMPO box no longer also switches the band at the top of the screen, and a tap on the band switches it exactly one step
+- Cleaner light bars and softer corners on the lit buttons
 
-### Lists, info and search
+### Lists, info and TRACK FILTER
 
-- Track info beside the list now also shows the star rating, album and genre, and fills in as you scroll
-- TRACK INFORMATION page with an icon for each line
-- Track numbers up to five digits in lists and on the deck screen
-- Opening a track list goes straight to the full-width list, with LOADING... across the screen and no stray # in the header
-- TAG LIST says "No tagged tracks" when it is empty, and shows its count as "n TRACKS"
-- SEARCH keyboard: each tap types the key your finger landed on; the search runs after a typing pause; a SEARCH key puts the keyboard away to show the results
-- Taps that start at the very edge of the screen, or while a button beside it is held, are ignored, as on the stock player
+- ARTIST column in the track lists, beside the title
+- COLUMNS panel under MENU in a track list: switch ARTIST, BPM, KEY and TIME on or off; the other columns close up, and the choice is kept when the player is off
+- Larger list text, 16 px
+- Album covers in the ALBUM list, also in an artist's albums and over LINK: each album shows its first track's cover; one without a cover keeps the disc
+- Scrolling redraws only the rows that change, and the screens no longer show an empty list or a stray word for a moment when you change level
+- After a jump through a list, the titles appear at once and the BPM, KEY and TIME of the whole page arrive together, rather than row by row. Loading a track never waits for the list
+- A USB icon on the USB row under LINK
+- The info beside the list waits until you stop on a track, then appears all at once
+- TRACK FILTER: the BPM and range buttons match the key buttons; with no track loaded, the line along the bottom stays dark
 
-## 1.0.1 (Build 179), 29 November 2026
+### SHORTCUT page
 
-- The patcher can now make the file that takes a player back to the official v1.45 firmware: run it with `--revert` on your original `XDJ1KMK2.UPD`. Updating with the original file on its own does not work, because the player skips a file of the version it already runs. See [How to go back to the stock firmware](README.md#how-to-go-back-to-the-stock-firmware).
-- The firmware the patcher makes is unchanged: XDJ-1000MK2 Plus build 179, the same as 1.0. There is no need to install it again.
+- Regrouped into DISPLAY, PLAYBACK and BROWSE, with the same settings as before
+- MS READOUT and TAP TEMPO BOX are ON | OFF pairs
 
-## 1.0 (Build 179), 28 November 2026
+### Language
 
-The first release.
+- The texts that Plus adds follow the player's LANGUAGE setting
 
-- The second player's waveform in a band above your own, at the same scale and zoom, with its BPM, key and SYNC status
-- Beat alignment read-out, showing how far apart the two players are
-- Three views for the top of the deck screen, including two phase meters
-- Key sync: tap the key to shift your track to a key that works with the second player's track
-- Key shift: up to six semitones up or down, by hand
-- A wider waveform that scrolls smoothly
-- 3-BAND waveform style, alongside BLUE and RGB
-- PERFORM page with beat jump, beat loop and all eight hot cues together
-- Beat jump from 1 to 32 beats, loop move up to 32 beats, and beat loop from 1/4 beat to 32 beats
-- BPM, key and length together in every track list, with the loaded track highlighted
-- INFO page showing track details beside the list
-- Faster lists, and reversible sorting by tapping the sort name
-- TAP TEMPO BOX: tap the tempo range to step through ±6, ±10, ±16 and WIDE
-- SHORTCUT page for the settings you change most
-- Touch shortcuts for the time display, BPM, key and the band at the top of the deck screen
-- New start-up screen
+### Patcher
+
+- A Windows patcher: one `.exe` for 64-bit Windows 10 and 11, with the same steps and start-up picture choice as the Mac app
+- A command-line patcher for Linux, built from the `patcher` folder; the Python script also runs on Linux
+- A start-up picture that fills the whole screen, 800 × 480, as well as the 600 × 100 logo. The apps pick one from the image's shape; the script takes `--fullscreen`

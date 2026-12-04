@@ -1,23 +1,27 @@
 # XDJ-1000MK2 Plus
 
-**Current version: 1.1 (Build 223)**, released 30 November 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+**Current version: 1.2**, released 4 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
 
-> [!IMPORTANT]
-> **Early testers: going back to the stock firmware.** If you updated with your original `XDJ1KMK2.UPD` to go back to stock and the player stayed on XDJ-1000MK2 Plus, your USB stick was not the problem: our instructions were wrong. The player skips a file of the same version as the one it runs, so nothing was written. Download the latest patcher (1.0.1 or newer) from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and follow [How to go back to the stock firmware](#how-to-go-back-to-the-stock-firmware). If you want to stay on Plus, install 1.1 as usual: from 1.1 on, your original file takes the player back to stock without the patcher.
+<a href="https://ko-fi.com/spotdgtl"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=flat&logo=githubsponsors&logoColor=white" height="28" alt="Buy me a coffee"></a>
+
+Tips help keep XDJ-1000MK2 Plus going, with new features, fixes and continued support.
 
 Enhanced firmware for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have:
 
-- The second player's waveform on your screen, so you can see whether two tracks are lined up
+- The second player's waveform on your screen, so you can see whether two tracks are lined up, and its remaining time
 - Key sync and key shift
-- Beat jump, beat loop and all eight hot cues on one PERFORM page
+- Beat jump, beat loop and all eight hot cues on one PERFORM page, and a quick hot cue view on the deck screen
 - Longer beat jumps and a wider range of loops, and loops you size with the rotary while holding TAG TRACK/REMOVE
 - A 3-band waveform
-- BPM, key and length together in every track list, with faster browsing
+- BPM, key, length and artist in every track list, with columns you can switch off, and faster browsing
 - A full-screen TRACK FILTER page: BPM, key, rating, colour and MY TAG, with a count of matching tracks
 - Full track details beside the list and on a new TRACK INFORMATION page
+- Album covers in the ALBUM list
+- exFAT USB sticks, with hot cues and memory points saved to them
 - A larger time display, and hot cue pads that darken as you press them
 - An instant vinyl release: the track is back at speed the moment you let go of the jog
 - A SHORTCUT page for the settings you change most
+- The new screens in the language you choose on the player
 
 ## Before and after
 
@@ -26,10 +30,12 @@ Enhanced firmware for the Pioneer XDJ-1000MK2. It gives the touch screen a new l
 | ![Stock deck screen](img/stock-deck.png) | ![New deck screen](img/deck.png) |
 | ![Stock PERFORM screen](img/stock-perform.png) | ![New PERFORM page](img/perform.png) |
 | ![Stock track list](img/stock-browse.png) | ![New track list](img/browse-list.png) |
+| ![Stock TRACK FILTER screen](img/stock-filter.png) | ![New TRACK FILTER screen](img/filter.png) |
+| ![Stock SHORTCUT screen](img/stock-shortcut.png) | ![New SHORTCUT page](img/shortcut.png) |
 
 ## Features
 
-### Second player's waveform on screen
+### See the other player's waveform above your own
 
 The track playing on the linked player appears in a band above your own waveform, along with its BPM, key and SYNC status. You can see what the other player is doing without looking across at it.
 
@@ -37,11 +43,15 @@ Both waveforms use the same scale and follow the same zoom, so when the two trac
 
 ![Deck screen with the second player's waveform above](img/deck.png)
 
-### Beat alignment read-out
+### See how long the other player's track has left
+
+The title row of the deck screen shows how much of the other player's track is left, next to its BPM and key, for example "-2:23". It turns red in the last 30 seconds, so you can see when you need to bring your track in without looking across.
+
+### Read how far apart the beats are
 
 A small read-out shows how far apart the two players are. It is there for the last fine adjustments, when the difference is too small to see in the waveforms but can still be heard.
 
-### Phase meters
+### Pick from three phase meters
 
 The top of the deck screen has three views. Choose one on the SHORTCUT page.
 
@@ -49,7 +59,7 @@ The top of the deck screen has three views. Choose one on the SHORTCUT page.
 |:---:|:---:|:---:|
 | <img src="img/phase-meter-1.png" width="270" alt="Phase meter type 1"> | <img src="img/phase-meter-2.png" width="270" alt="Phase meter type 2"> | <img src="img/phase-meter-3.png" width="270" alt="Phase meter type 3"> |
 
-### Key sync
+### Match keys with one tap
 
 Tapping the key shifts your track to the nearest key that works with the track on the linked player. Tapping it again returns the track to its original key.
 
@@ -57,31 +67,41 @@ The key display always shows what you are hearing, and its colour tells you whet
 
 ![Key display states](img/keysync.png)
 
-### Key shift
+### Shift the key by hand, a semitone at a time
 
 You can change the key of a track by hand, one semitone at a time, up to six semitones up or down, without changing its tempo. Hold **TIME MODE / AUTO CUE** and press a **TRACK SEARCH** button: forward raises the key, back lowers it. Holding TIME MODE and pressing **MASTER TEMPO** returns the track to its original key.
 
 Key shift works while MASTER TEMPO is on. The amount of shift is shown in amber after the key, for example "Am +2", so you always know when a track is not playing in its original key.
 
-### Wider, smoother waveform
+### See further ahead with a wider, smoother waveform
 
 The waveform uses more of the screen, so you see further ahead in the track, and it scrolls smoothly.
 
-### Larger time display
+### Read the time at a glance, with milliseconds
 
 The time is drawn in digits 12 % larger than before, with the milliseconds beside them, so it is easier to read at a glance. A.HOT CUE and A.CUE sit at the left of the panel, REMAIN or TIME and QUANTIZE above the digits, and MT under the TEMPO label.
 
-### 3-band waveform
+### See your real tempo while synced
+
+With SYNC on, the large TEMPO figure shows the tempo you are actually playing at. Your own slider's position is shown in grey beneath it, for example "SLIDER +1.40", so you can see where it will leave you when you switch SYNC off. The tempo range badge uses the stock player's colours: ±6 green, ±10 red, ±16 white, and WIDE in red letters.
+
+### Tell bass, mids and highs apart with a 3-band waveform
 
 A third waveform style, 3-BAND, joins BLUE and RGB. It shows the bass, mids and highs of the track as separate layers, which makes kicks, vocals and breakdowns easier to tell apart. The style you choose applies to your own waveform and to the second player's waveform above it.
 
-### Beat jump, beat loop and hot cues on one page
+### Beat jump, beat loop and all eight hot cues on one page
 
-The PERFORM page holds all three at once, so there is no need to switch between pad modes in the middle of a mix. All eight hot cues are visible together, each showing where in the track it sits. A hot cue pad darkens while your finger is on it, so you can see that the press was taken.
+The PERFORM page holds all three at once, so there is no need to switch between pad modes in the middle of a mix. All eight hot cues are visible together, each showing where in the track it sits. A hot cue pad darkens while your finger is on it, so you can see that the press was taken. The band at the top of the page sits on the same black as the waveform below it.
 
 ![PERFORM page](img/perform.png)
 
-### Expanded beat jump and beat loop
+### Open the hot cues without leaving the deck screen
+
+Double-tap **NEXT CUE** on the deck screen and the eight hot cue pads, A to H, take the place of the track position strip, with a slim position bar above them that still shows where each hot cue sits in the track. You can play and set hot cues without leaving the deck screen, and HOT CUE DELETE on the left deletes them. Tap the slim bar to search the track, as you would the full strip. Double-tap NEXT CUE again, tap the arrow at the right, or open PERFORM to put the view away. The track position strip itself works as on the stock player.
+
+![Quick hot cue view](img/quick-hotcue.png)
+
+### Jump and loop up to 32 beats
 
 Beat jump has its own row of pads, from 1 to 32 beats, with clear back and forward controls. A playing loop can be moved by up to 32 beats, where the stock player stops at 4.
 
@@ -89,7 +109,7 @@ Beat loop runs from 1/4 beat to 32 beats, where the stock player offers 1/2 to 1
 
 Under rekordbox control over USB, the beat jump pads and hot cues follow rekordbox, and the 32 beat loop pad, which rekordbox does not support, is greyed.
 
-### Loop sizing with the rotary
+### Set and resize loops with the rotary, without looking
 
 You can set a loop without looking at the screen:
 
@@ -102,31 +122,41 @@ While you hold the button, a "LOOP n BEATS" label appears at the top left of the
 
 ![Loop size shown on the waveform](img/loop.png)
 
-### Instant vinyl release
+### Get back to full speed the moment you let go of the jog
 
 In VINYL mode, letting go of the jog or pressing PLAY brings the track back to full speed at once, so it lands exactly where you let go. The **VINYL SPEED ADJUST** knob still sets how quickly the track slows down when you press PAUSE.
 
 Choose **INSTANT** or **KNOB** under VINYL RELEASE on the SHORTCUT page. KNOB works as on the stock player, where the knob sets both. The choice is remembered when the player is turned off.
 
-### BPM, key and length together in every track list
+### See BPM, key, length and artist in every track list
 
-Every track shows its BPM, key and length side by side, without choosing which one to display. The track that is loaded is highlighted, so you always know where you are in the list. Track numbers are shown in full in large libraries, up to five digits.
+Every track shows its BPM, key and length side by side, without choosing which one to display, and the artist next to the title. The text is larger and easier to read than before. The track that is loaded is highlighted, so you always know where you are in the list. Track numbers are shown in full in large libraries, up to five digits.
 
 ![Track list](img/browse-list.png)
 
-### Track info beside the list
+### Choose which columns the track list shows
 
-With INFO switched on in BROWSE, the track list stays on screen and the details of the selected track appear next to it: BPM, key, length, star rating, the number of hot cues and memory cues, artist, album and genre. The details arrive with the row, so they are there as you scroll. You can check a track without leaving the list.
+Press MENU in a track list and a COLUMNS panel sits beside the SORT options, with an ON and OFF switch each for ARTIST, BPM, KEY and TIME. A column you switch off takes no room: the others close up to the right and the title gets the space. A list sorted by BPM or KEY always shows that column. Your choice is remembered when the player is turned off.
+
+![COLUMNS panel](img/columns.png)
+
+### See album covers in the ALBUM list
+
+In BROWSE > ALBUM, each album shows the cover of its first track where the stock player shows a disc. This works in an artist's list of albums too, and for a USB stick in the other player over LINK. While a cover is on its way the album shows the disc, and the cover takes its place when it arrives; an album without a cover keeps the disc.
+
+### See a track's details while you browse
+
+With INFO switched on in BROWSE, the track list stays on screen and the details of the selected track appear next to it: BPM, key, length, star rating, the number of hot cues and memory cues, artist, album and genre. While you scroll, the details wait until you stop on a track and then appear all at once, rather than line by line. You can check a track without leaving the list.
 
 ![Track info beside the list](img/info.png)
 
-### TRACK INFORMATION page
+### See everything about the loaded track on one page
 
 Pressing INFO on the deck screen shows everything about the loaded track on one page, each line marked with its own icon: artist, album, length, BPM, key, rating, genre, its number in the list, and how many hot cues and memory cues it has. Opening the album or genre from here goes straight to its list.
 
 ![TRACK INFORMATION page](img/info-page.png)
 
-### TRACK FILTER page
+### Find tracks by BPM, key, rating, colour and MY TAG
 
 Holding **TRACK FILTER** in a track list opens a filter page that uses the whole screen, with large buttons made for the touch screen. A slim line along the bottom keeps the loaded track, its remaining time, BPM and MASTER in view.
 
@@ -141,31 +171,33 @@ Switch each line on with its tick box. A tap on a star sets the rating once, so 
 
 ![TRACK FILTER page](img/filter.png)
 
-### MY TAG page
+### Filter by your rekordbox My Tags
 
 The MY TAG button on the filter page shows all four of your rekordbox My Tag categories side by side, with every tag in view. Tick the tags you want; each category has its own **AND | OR** switch, so you can ask for tracks that carry all of the ticked tags or any of them. The count of matching tracks is at the bottom, and the MY TAG button reads ON while any tag is in use. Lines between the categories keep them apart.
 
 ![MY TAG page](img/mytag.png)
 
-### Faster lists with reversible sorting
+### Browse faster and reverse any sort with a tap
 
-Lists appear faster when you browse. Opening a track list goes straight to the full-width list, with LOADING... across the screen while it is read. Tapping the sort name at the top of a list reverses its order, for example to see the highest BPM first.
+Lists appear faster when you browse, and scrolling redraws only the rows that change. When you jump through a list, the titles appear at once and the BPM, key and length of the whole page arrive together, rather than row by row. Loading a track never waits for the list. Opening a track list goes straight to the full-width list, with LOADING... across the screen while it is read. Tapping the sort name at the top of a list reverses its order, for example to see the highest BPM first.
 
-### SEARCH keyboard
-
-Each tap types the key your finger landed on, also when you slide a little. The search runs once you pause typing. A **SEARCH** key on the keyboard puts it away so you can see the results; tap the search line to bring it back.
-
-### TAP TEMPO BOX
+### Change the tempo range with a tap
 
 With TAP TEMPO BOX switched on, tapping the tempo range on screen steps through ±6, ±10, ±16 and WIDE. The switch is on the SHORTCUT page and is remembered when the player is turned off.
 
-### SHORTCUT page
+### Reach the settings you change most from one page
 
-Pressing the SHORTCUT button opens one page with the settings you are most likely to change during a set: the waveform colour (BLUE, RGB or 3-BAND), the phase meter type, the beat alignment read-out, TAP TEMPO BOX, VINYL RELEASE, hot cue auto load and the quantize beat value. On the right are direct jumps to the track list, playlists, search and matching tracks.
+Pressing the SHORTCUT button opens one page with the settings you are most likely to change during a set, in three groups:
+
+- **DISPLAY**: the phase meter type, the waveform colour (BLUE, RGB or 3-BAND), the beat alignment read-out and TAP TEMPO BOX
+- **PLAYBACK**: hot cue auto load, the quantize beat value and VINYL RELEASE
+- **BROWSE**: direct jumps to the track list, playlists, search and matching tracks, and MY SETTINGS
+
+Every switch shows both of its choices, such as ON and OFF, with the one in use lit.
 
 ![SHORTCUT page](img/shortcut.png)
 
-### Touch shortcuts
+### Tap the screen to change things without a menu
 
 Several items on screen respond to a tap, so you can change them without opening a menu.
 
@@ -176,129 +208,163 @@ Several items on screen respond to a tap, so you can change them without opening
 | The BPM | Switches the BPM between one decimal place (128.0) and two (128.00) |
 | The key | Turns key sync on, which shifts your track to a key that works with the second player's track. Tap again to return to the original key |
 | The band at the top of the deck screen | Steps through its three views: the second player's waveform, phase meter type 1 and phase meter type 2 |
+| NEXT CUE, tapped twice | Opens the quick hot cue view, or puts it away |
 | The sort name at the top of a track list | Reverses the order of the list, for example highest BPM first |
 
-### Start-up screen
+### Use exFAT USB sticks and save cues to them
 
-The start-up screen is a single white Pioneer DJ logo on black. With the Mac app you can put your own logo there instead (see [How to install](#option-a-the-mac-app)).
+The player reads USB sticks and drives formatted as exFAT, including those of 64 GB and more, as well as FAT32. Hot cues and memory points you save on the player are written to the exFAT stick exactly as the stock player writes them to FAT32, and they are still there after you take the stick out and put it back.
+
+- There is no limit on how many different tracks you load from an exFAT stick. In our tests the player loaded 5,000 in a row without taking the stick out.
+- Keep some free space on the stick. The player can see more free space on an exFAT stick than there is, so on a nearly full stick a hot cue save can fail.
+- The stick you update the player from must still be FAT32.
+
+exFAT support builds on the exFAT layer of Audi Étoffe's [XDJ-1000MK2 Firmware Patcher](https://github.com/AudiEtoffe/xdj-1000mk2-firmware-patcher), which reads exFAT sticks. Plus adds saving to them.
+
+### Clear ERROR and EMERGENCY LOOP warnings
+
+When the player shows an error code, such as E-8302, it appears in an ERROR card on the deck screen, in the same style as the rest of the screens.
+
+When the player goes into EMERGENCY LOOP, for example because the track can no longer be read over LINK, the bar under the track position strip turns red and says EMERGENCY LOOP, so you know why the track is repeating.
+
+### Read the new screens in your own language
+
+The messages Plus adds follow the LANGUAGE setting in UTILITY. Supported languages: English, Chinese (Simplified), Chinese (Traditional), Czech, Danish, Dutch, French, German, Greek, Hungarian, Italian, Japanese, Korean, Portuguese, Russian, Spanish, Swedish and Turkish.
+
+### Put your own logo or picture on the start-up screen
+
+The start-up screen is a single white Pioneer DJ logo on black. With the patcher you can put your own logo there instead, or a picture that fills the whole screen at its full resolution of 800 × 480 (see [How to install](#1-patch-the-firmware)).
 
 ![Start-up screen](img/boot.png)
 
 ## How to install
 
-No firmware is provided here. You download the official firmware from AlphaTheta yourself, and a small patcher turns it into XDJ-1000MK2 Plus on your own Mac. The patcher comes in two forms that make exactly the same file: a Mac app, and a Python script for Terminal.
+No firmware is provided here. You download the official firmware from AlphaTheta, and a small patcher turns it into XDJ-1000MK2 Plus on your Mac, Windows PC or Linux computer.
 
-You need a Mac, a USB stick formatted as FAT32, and an XDJ-1000MK2.
+**You need:** a Mac, a Windows PC or a Linux computer, a USB stick formatted as FAT32, and the official **v1.45** firmware from the [XDJ-1000MK2 Firmware page](https://support.alphatheta.com/en-US/articles/4404821857945). Unzip it to get `XDJ1KMK2.UPD`.
 
-First, download the official **v1.45** firmware from the [XDJ-1000MK2 Firmware page](https://support.alphatheta.com/en-US/articles/4404821857945) and unzip it. You will have a file named `XDJ1KMK2.UPD`.
+### 1. Patch the firmware
 
-### Option A: the Mac app
+**On a Mac**
 
-Needs macOS 12 or newer, on Apple silicon or Intel. The app is signed and notarised by Apple, so it opens without a warning.
+1. Download `XDJ-Plus-Firmware-Patcher-1.2.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move the app to Applications. It needs macOS 12 or newer and is notarised by Apple.
+2. Open the app, drop `XDJ1KMK2.UPD` on it and click **Patch Firmware File**.
+3. Click **Show in Finder**, and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
-1. Download `XDJ-Plus-Firmware-Patcher-1.1.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move **XDJ Plus Firmware Patcher** to your Applications folder.
-2. Open the app and drop your `XDJ1KMK2.UPD` on it, or click to choose it.
-3. If you like, change the start-up logo (see below).
-4. Click **Patch Firmware File**. The app checks your file and writes the new firmware to a folder named `XDJ1KMK2-plus` next to it. Your original file is left untouched; keep it, as it is how you go back.
-5. Click **Show in Finder** and copy `XDJ1KMK2.UPD` from the `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
+**On Windows**
 
-**Start-up logo.** The app shows the start-up screen as the player will. To use your own logo, click **Choose Image…** or drop an image on the preview; **Use Default** brings back the Pioneer DJ logo.
+1. Download `XDJ-Plus-Firmware-Patcher-1.2.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It runs on 64-bit Windows 10 and 11, with nothing to install.
+2. Open it. The patcher is not signed yet, so Windows may say "Windows protected your PC": click **More info**, then **Run anyway**.
+3. Drop `XDJ1KMK2.UPD` on the window, or click it to choose the file, and click **Patch Firmware File**.
+4. Click **Show in Explorer**, and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
-- Best: a 600 × 100 PNG. Other sizes are scaled to fit, keeping their shape.
-- Transparent areas show as black. Light artwork on black works best.
-- Keep it simple: flat colours and little fine detail. A very detailed image may not fit in the firmware; the app tells you if so, and writes nothing.
+**On Linux**
 
-The logo fades in, in three steps, as the stock one does. A custom logo has been tested in the emulator only.
+Use the Python script (see *Prefer Terminal?* below), which runs on Linux as it is, or build the command-line patcher from the [patcher](patcher) folder. You need a C compiler and Python 3 (on Debian or Ubuntu: `sudo apt install build-essential python3`) and `xdj-patch-1.2.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest):
 
-### Option B: the Python script in Terminal
+```
+git clone https://github.com/spotdgtl/xdj-1000mk2-plus.git
+cd xdj-1000mk2-plus/patcher
+./build-linux.sh ~/Downloads/xdj-patch-1.2.py
+./build/xdj-plus ~/Downloads/XDJ1KMK2.UPD
+```
 
-1. Download the patcher from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is the file named `xdj-patch-` followed by the version number, for example `xdj-patch-1.1.py`.
-2. Open Terminal and run the patcher on the firmware file, using the name of the file you downloaded:
+The new file is in the `XDJ1KMK2-plus` folder next to your original. For a start-up logo or picture, add `--logo` and a PNG before the file name, for example `./build/xdj-plus --logo ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD`; the picture's shape picks logo or full screen, as in the apps.
 
-   ```
-   python3 ~/Downloads/xdj-patch-1.1.py ~/Downloads/XDJ1KMK2.UPD
-   ```
+Your original file is left untouched. Keep it: it is how you go back.
 
-   The first time, macOS may offer to install Apple's Command Line Tools. Accept, then run the command again.
-3. The patcher checks your file, and writes the new firmware to a folder named `XDJ1KMK2-plus` next to it. Your original file is left untouched; keep it, as it is how you go back.
-4. Copy `XDJ1KMK2.UPD` from the `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
+<details>
+<summary><b>Use your own start-up logo or picture</b></summary>
 
-### Update the player
+<br>
 
-Update the player, following the official [Firmware Update Guide](https://support.alphatheta.com/en-US/articles/4413945754649):
+In the Mac or Windows app, before you patch, click **Choose Image…** or drop an image on the preview; **Use Default** brings back the Pioneer DJ logo. The app goes by the image's shape:
 
-1. Turn the player off and disconnect everything from it: USB stick, LINK cable and computer.
+- **A wide logo**, about three times as wide as it is tall or wider, such as 600 × 100, sits in the middle of the screen on black and fades in like the stock logo.
+- **Any other image fills the whole screen**, 800 × 480. An image of that size is used as it is; other sizes are scaled to fill the screen, and the parts that do not fit are cut off equally from both sides, as the preview shows. A full-screen picture appears at once, without the fade.
+
+Simple artwork with flat colours works best; transparent areas show as black. Photos and fine detail do not fit in the firmware: the app says so and writes nothing. Custom start-up images have been tested in the emulator only.
+
+</details>
+
+<details>
+<summary><b>Prefer Terminal, or on Linux? Use the Python script</b></summary>
+
+<br>
+
+The script makes exactly the same file as the app. Download `xdj-patch-1.2.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and run:
+
+```
+python3 ~/Downloads/xdj-patch-1.2.py ~/Downloads/XDJ1KMK2.UPD
+```
+
+If macOS offers to install Apple's Command Line Tools, accept, then run the command again. Linux usually has Python 3 already. The new file is in the `XDJ1KMK2-plus` folder next to your original.
+
+For a full-screen start-up picture, add `--fullscreen` and an 800 × 480 PNG:
+
+```
+python3 ~/Downloads/xdj-patch-1.2.py --fullscreen ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD
+```
+
+</details>
+
+### 2. Update the player
+
+As in AlphaTheta's [Firmware Update Guide](https://support.alphatheta.com/en-US/articles/4413945754649):
+
+1. Turn the player off and unplug everything: USB stick, LINK cable and computer.
 2. Hold **IN** and **RELOOP/EXIT** and turn the power on.
-3. When the screen asks for a USB storage device, release the buttons and insert the stick.
-4. Wait for the progress bar to finish, about three minutes. Do not turn the power off during the update.
-5. When the screen says the update is completed, turn the player off, remove the stick and turn it on again.
+3. When the screen asks for a USB device, release the buttons and insert the stick.
+4. Wait about three minutes for the update to finish. Do not turn the power off.
+5. When it says the update is completed, turn the player off, remove the stick and turn it on again.
 
 Repeat for each player.
 
-## Versions and updates
+## Updates
 
-Each release has a version number, such as 1.1, followed by a build number in brackets. The [releases page](https://github.com/spotdgtl/xdj-1000mk2-plus/releases) lists every version with what changed in it, newest first, and [CHANGELOG.md](CHANGELOG.md) holds the same list.
+To update to a newer version, download the new patcher from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and repeat the install steps with the same official `XDJ1KMK2.UPD`. There is no need to go back to the stock firmware first. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
-To see which version you have, look at the top of the app's window, or at the script's file name, or run the script with `--version`:
-
-```
-python3 ~/Downloads/xdj-patch-1.1.py --version
-```
-
-The script also prints its version each time it runs.
-
-To update to a newer version, download the new app or script and repeat the install steps with the same official `XDJ1KMK2.UPD` file. There is no need to go back to the stock firmware first.
-
-To be told about new versions, open the **Watch** menu at the top of this page on GitHub, choose **Custom** and tick **Releases**.
+To hear about new versions, open the **Watch** menu at the top of this page, choose **Custom** and tick **Releases**.
 
 ## How to go back to the stock firmware
-
-### From version 1.1 (Build 223) on
 
 Your original `XDJ1KMK2.UPD`, the file you downloaded from AlphaTheta, is all you need.
 
 1. Copy your original `XDJ1KMK2.UPD` to the top level of the USB stick, replacing the patched one. Do not rename it.
 2. Update the player with the same steps as when you installed.
 
-The update screen reads **MAIN Ver1.46 -> Ver1.45**. That is expected: it is how the stock updater shows Plus's version, 1.45+, and the file going in is AlphaTheta's v1.45. When it is done, the player starts with the official firmware.
+The update screen reads **MAIN Ver1.46 -> Ver1.45**. That is expected. When it is done, the player starts with the official firmware. Repeat for each player.
 
-Repeat for each player. To install XDJ-1000MK2 Plus again later, follow the install steps as usual.
+To check which firmware a player runs, open **UTILITY** and look at **VERSION No.**: XDJ-1000MK2 Plus shows **Ver 1.45+**, the stock firmware **Ver 1.45**.
 
-To check which you are running, open **UTILITY** and look at **VERSION No.**: Plus 1.1 shows **Ver 1.45+**, the stock firmware **Ver 1.45**.
+Note: once Plus is installed, the player accepts any `XDJ1KMK2.UPD` on the stick, older versions included. Only update with files you trust.
 
-### From an earlier build (1.0 or 1.0.1, Build 179)
+<details>
+<summary><b>Installed 1.0 or 1.0.1 in November 2026?</b></summary>
 
-These builds report the same version as the stock firmware, so the player skips your original file and nothing is written, whichever USB stick you use. Choose one:
+<br>
 
-- **Install 1.1 first**, then go back with your original file as above.
-- **Or make a revert file** with the Python script (1.0.1 or newer; the Mac app does not make one):
+Those first builds show **Ver 1.45** like the stock firmware, so the player skips your original file. Install 1.2 first, then go back as above.
 
-  1. Download the patcher from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) if you have an older one.
-  2. Open Terminal and run the patcher with `--revert` in front of your original file:
+</details>
 
-     ```
-     python3 ~/Downloads/xdj-patch-1.1.py --revert ~/Downloads/XDJ1KMK2.UPD
-     ```
+## Support the project
 
-     It writes the file to a folder named `XDJ1KMK2-revert` next to your original, which is left untouched. This takes a second.
-  3. Copy `XDJ1KMK2.UPD` from the `XDJ1KMK2-revert` folder to the top level of the USB stick, replacing the one that is there. Do not rename it.
-  4. Update the player with the same steps as when you installed.
+XDJ-1000MK2 Plus is free. If it makes your sets better and you would like to say thanks, you can [leave a tip](https://ko-fi.com/spotdgtl). Tips go toward continued support: new features, bug fixes and answers to your questions. A tip is never required, and the firmware stays free either way.
 
-  `--revert` marks a copy of your original file to be installed anyway: one character in its header, and the checksum that covers it. The firmware inside is AlphaTheta's v1.45, byte for byte.
-
-### Why this works
-
-The player only rewrites its firmware when the file on the stick has a newer version than the one it runs, or when either is marked as a special version. The Plus file carries that mark, which is how it goes in over v1.45. From 1.1 on, the firmware it installs carries the mark too, so the player also accepts the stock file over it.
-
-The same goes for any update file: a player running 1.1 installs whatever `XDJ1KMK2.UPD` is on the stick, older versions included. Only update with files you trust.
+<a href="https://ko-fi.com/spotdgtl"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FF5E5B?style=flat&logo=githubsponsors&logoColor=white" height="28" alt="Buy me a coffee"></a>
 
 ## Credits
 
+Loop sizing with the rotary and the instant vinyl release follow features first made by [XDJmod.fyi](https://xdjmod.fyi). Their firmware showed us where these hook into the player; the code in XDJ-1000MK2 Plus is our own.
+
 Key shift and the 3-band waveform build on work from the [XDJ Mod Studio](https://github.com/inter55/xdj-mod-studio) project (MIT License, copyright (c) 2026 XDJ-700 Mods contributors).
+
+exFAT support builds on the exFAT layer of the [XDJ-1000MK2 Firmware Patcher](https://github.com/AudiEtoffe/xdj-1000mk2-firmware-patcher) by Audi Étoffe (GNU General Public License, version 2 only, copyright (C) 2026 Audi Étoffe). Our modified version of that layer is published under the same licence in the [exfat-layer](exfat-layer) folder.
 
 ## License
 
-XDJ-1000MK2 Plus is released under the [MIT License](LICENSE). The license covers this project's own work only, not Pioneer DJ / AlphaTheta firmware.
+XDJ-1000MK2 Plus is released under the [MIT License](LICENSE). The license covers this project's own work only, not Pioneer DJ / AlphaTheta firmware. The exFAT layer in the [exfat-layer](exfat-layer) folder is under the GNU General Public License, version 2 only (see its [LICENSE](exfat-layer/LICENSE) and [Credits](#credits)).
 
 ## Please note
 
