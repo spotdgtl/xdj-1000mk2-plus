@@ -356,7 +356,7 @@ XDJ-1000MK2 Plus is free. If it makes your sets better and you would like to say
 
 ## Credits
 
-Loop sizing with the rotary and the instant vinyl release follow features first made by [XDJmod.fyi](https://xdjmod.fyi). Their firmware showed us where these hook into the player; the code in XDJ-1000MK2 Plus is our own.
+Loop sizing with the rotary and the instant vinyl release follow features first made by CORTISOUL & KANIS-TA of [XDJmod.fyi](https://xdjmod.fyi). The code in XDJ-1000MK2 Plus is our own.
 
 Key shift and the 3-band waveform build on work from the [XDJ Mod Studio](https://github.com/inter55/xdj-mod-studio) project (MIT License, copyright (c) 2026 XDJ-700 Mods contributors).
 
