@@ -367,7 +367,8 @@ static void check_official(Ctx *c, const unsigned char *raw, size_t n) {
 
 /* ---- patch ---- */
 
-static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, int *simplified) {
+static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, const xdj_release *rel, const char *note,
+                    int *simplified) {
 	static const char hexd[] = "0123456789ABCDEF";
 	unsigned char *raw, *img, *delta, *body, *s, *block, *result, rec[300], *plain = NULL;
 	size_t n, clen, imgLen, dlen, bodyLen, room, p = XDJ_SEG_PREFIX, i, k, bl, rl;
@@ -382,13 +383,22 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, int *sim
 	step(c, "Checking your file");
 	readsrc(c, src, &raw, &n);
 	check_official(c, raw, n);
+	if (rel || (note && *note)) {
+		step(c, "Looking for a newer build");
+		if (rel) line(c, "%s (Build %s), downloaded", rel->version, rel->build);
+		else line(c, "%s; using %s (Build %s)", note, XDJ_VERSION, XDJ_BUILD);
+	}
+	{
+		const char *B = rel ? rel->build : XDJ_BUILD, *NEW_UPD = rel ? rel->upd_sha : XDJ_NEW_UPD_SHA,
+		           *NEW_IMG = rel ? rel->img_sha : XDJ_NEW_IMG_SHA;
+	if (logo && rel && !rel->picture) stop(c, "Build %s has no room for a start-up picture.", B);
 	dir = join(c, absdir(c, src), XDJ_OUT_DIR);
 	outp = join(c, dir, XDJ_OUT_NAME);
 	/* With a custom picture the expected file is only known after building, so that check comes at the end. */
 	if (!logo) {
 		char what[64];
-		snprintf(what, sizeof what, "is Build %s.", XDJ_BUILD);
-		if (existing(c, outp, XDJ_NEW_UPD_SHA, what)) return outp;
+		snprintf(what, sizeof what, "is Build %s.", B);
+		if (existing(c, outp, NEW_UPD, what)) return outp;
 	}
 
 	step(c, "Unpacking");
@@ -403,12 +413,15 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, int *sim
 
 	step(c, "Applying the changes");
 	delta = alloc(c, XDJ_DELTA_LEN);
-	if (!sha_is(xdj_delta_zlib, xdj_delta_zlib_len, XDJ_DELTA_ZLIB_SHA) ||
+	if (rel) {   /* checked against the signed manifest's sha256 in xdj_newer */
+		if (xdj_zlib_inflate(rel->patch, rel->patch_len, delta, XDJ_DELTA_LEN, &dlen) || dlen != XDJ_DELTA_LEN)
+			stop(c, "the patch data is damaged. Download this program again.");
+	} else if (!sha_is(xdj_delta_zlib, xdj_delta_zlib_len, XDJ_DELTA_ZLIB_SHA) ||
 	    xdj_zlib_inflate(xdj_delta_zlib, xdj_delta_zlib_len, delta, XDJ_DELTA_LEN, &dlen) || dlen != XDJ_DELTA_LEN)
 		stop(c, "the patch data is damaged. Download this program again.");
 	if (dlen != imgLen) stop(c, "the patch data is damaged. Download this program again.");
 	for (i = 0; i < imgLen; i++) img[i] ^= delta[i];
-	if (!sha_is(img, imgLen, XDJ_NEW_IMG_SHA)) stop(c, "the patched program is not what was expected.");
+	if (!sha_is(img, imgLen, NEW_IMG)) stop(c, "the patched program is not what was expected.");
 	line(c, "done");
 
 	room = u.segLen >= p + 6 ? u.segLen - p - 6 : 0;
@@ -499,9 +512,9 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, int *sim
 
 	step(c, "Checking the result");
 	if (!logo) {
-		if (rl != n || !sha_is(result, rl, XDJ_NEW_UPD_SHA)) stop(c, "does NOT match Build %s.", XDJ_BUILD);
-		line(c, "matches Build %s, OK", XDJ_BUILD);
-		want = XDJ_NEW_UPD_SHA;
+		if (rl != n || !sha_is(result, rl, NEW_UPD)) stop(c, "does NOT match Build %s.", B);
+		line(c, "matches Build %s, OK", B);
+		want = NEW_UPD;
 	} else {
 		/* No published hash for a custom picture: unpack what was built and compare it with the intended program,
 		 * and check that nothing outside the MAIN block changed. */
@@ -529,11 +542,11 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, int *sim
 			      memcmp(result + end, raw + end, n - end) ||
 			      crc_hqx(result + u.mainOff, u.mainLen - 2) != (result[end - 2] | result[end - 1] << 8);
 		}
-		if (bad) stop(c, "does NOT unpack to Build %s with your %s.", XDJ_BUILD, logo->kind == XDJ_FULL ? "picture" : "logo");
-		line(c, "Build %s with your %s, OK", XDJ_BUILD, logo->kind == XDJ_FULL ? "picture" : "logo");
+		if (bad) stop(c, "does NOT unpack to Build %s with your %s.", B, logo->kind == XDJ_FULL ? "picture" : "logo");
+		line(c, "Build %s with your %s, OK", B, logo->kind == XDJ_FULL ? "picture" : "logo");
 		shahex(result, rl, wantBuf);
 		want = wantBuf;
-		snprintf(what, sizeof what, "is Build %s with this %s.", XDJ_BUILD, logo->kind == XDJ_FULL ? "picture" : "logo");
+		snprintf(what, sizeof what, "is Build %s with this %s.", B, logo->kind == XDJ_FULL ? "picture" : "logo");
 		if (existing(c, outp, want, what)) return outp;
 	}
 
@@ -541,10 +554,11 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, int *sim
 	line(c, "\nWrote: %s", utf8(c, outp));
 	line(c, "\nNext: copy that file to an empty FAT32 USB stick and update the\nplayer the usual way.");
 	return outp;
+	}
 }
 
-int xdj_run(const xchar *src, const xdj_pictures *logo, xdj_out_fn out, void *octx, xchar **written,
-            int *simplified) {
+int xdj_run(const xchar *src, const xdj_pictures *logo, const xdj_release *rel, const char *note, xdj_out_fn out,
+            void *octx, xchar **written, int *simplified) {
 	Ctx *c = calloc(1, sizeof *c);
 	xchar *volatile got = NULL;
 	int i, ok = 0;
@@ -553,7 +567,7 @@ int xdj_run(const xchar *src, const xdj_pictures *logo, xdj_out_fn out, void *oc
 	if (simplified) *simplified = 0;
 	line(c, "XDJ-1000MK2 Plus patcher, version %s (Build %s)\n", XDJ_VERSION, XDJ_BUILD);
 	if (setjmp(c->stop) == 0) {
-		xchar *p = patch(c, src, logo, simplified);
+		xchar *p = patch(c, src, logo, rel, note, simplified);
 		size_t k = (xlen(p) + 1) * sizeof(xchar);
 		got = malloc(k);
 		if (got) memcpy(got, p, k);

@@ -28,7 +28,10 @@ with open(os.path.join(out, "patchdata.h"), "w") as f:
                  ("NEW_UPD_SHA", S(m.NEW_UPD_SHA)),
                  ("OUT_DIR", S(m.OUT_DIR)), ("OUT_NAME", S(m.OUT_NAME)),
                  ("SEG_ADDR", "0x%XL" % m.SEG_ADDR), ("SEG_PREFIX", "0x%X" % m.SEG_PREFIX), ("HDR_LEN", str(m.HDR_LEN)),
-                 ("DELTA_LEN", "%dU" % len(delta)), ("DELTA_ZLIB_SHA", S(hashlib.sha256(z).hexdigest()))):
+                 ("DELTA_LEN", "%dU" % len(delta)), ("DELTA_ZLIB_SHA", S(hashlib.sha256(z).hexdigest())),
+                 # newer signed builds from GitHub (design/idbl/publish): empty key = never download
+                 ("SEQ", "%dL" % m.SEQ), ("ENGINE", "%dL" % m.ENGINE), ("PUBLIC_KEY", S(m.PUBLIC_KEY)),
+                 ("RELEASE_URL", S(m.RELEASE_URL))):
         f.write("#define XDJ_%s %s\n" % (k, v))
     f.write("extern const unsigned char xdj_delta_zlib[];\nextern const size_t xdj_delta_zlib_len;\n")
 with open(os.path.join(out, "delta.c"), "w") as f:

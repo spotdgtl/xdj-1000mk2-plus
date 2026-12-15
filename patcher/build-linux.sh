@@ -11,5 +11,5 @@ GEN=build/gen-linux
 mkdir -p $GEN
 python3 -B gen_data.py "$PATCHER" $GEN
 ${CC:-cc} -O2 -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare -I $GEN -I src -o build/xdj-plus \
-  src/core.c src/bootlogo.c src/sha256.c src/inflate.c src/lzss_bridge.c $GEN/delta.c src/test_main.c -lm
+  src/core.c src/bootlogo.c src/sha256.c src/inflate.c src/lzss_bridge.c src/release.c src/ed25519.c $GEN/delta.c src/test_main.c -lm
 echo "built build/xdj-plus"

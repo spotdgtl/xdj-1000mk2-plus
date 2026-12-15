@@ -31,11 +31,32 @@ int xdj_pictures_equal(const xdj_pictures *a, const xdj_pictures *b);
 void xdj_pictures_free(xdj_pictures *p);
 const char *xdj_write_pictures(const xdj_pictures *p, unsigned char *img, size_t n);  /* NULL or the stop message */
 
+/* ---- newer builds from GitHub (release.c, ed25519.c; design/idbl/publish) ---- */
+typedef struct {
+	char version[32], build[32];
+	long seq;
+	char img_sha[65], upd_sha[65];
+	unsigned char *patch;   /* zlib of stock XOR new image, already checked against the signed manifest */
+	size_t patch_len;
+	int picture;            /* the build has room for a start-up picture */
+} xdj_release;
+/* GET url: 0 and a malloc'd body (at most limit bytes) for HTTP 200; 1 for any other HTTP status; -1 if it failed. */
+typedef int (*xdj_fetch_fn)(const char *url, size_t limit, unsigned char **body, size_t *len, void *ctx);
+int xdj_downloads_enabled(void);   /* built with the project's public key */
+/* 1: *rel is a newer signed build (free it with xdj_release_free). 0: use the built-in one; note says why ("" if no
+ * check was made). $XDJ_PLUS_RELEASE_URL replaces the built-in address (for testing; signatures still required). */
+int xdj_newer(xdj_fetch_fn fetch, void *fctx, xdj_release *rel, char *note, size_t noten);
+void xdj_release_free(xdj_release *rel);
+int xdj_ed25519_verify(const unsigned char pk[32], const unsigned char *m, size_t n, const unsigned char sig[64]);
+void xdj_sha512(const unsigned char *d, size_t n, unsigned char out[64]);
+
 /* Runs like the patcher's main(): banner, the action, and "Nothing was written." after a stop.
- * logo: NULL for the build's own logo. Returns 1 on success and sets *written (malloc'd, caller frees) to the output
- * file; 0 after a stop. *simplified (if given) gets the simplify step that made the picture fit (0 = as chosen). */
-int xdj_run(const xchar *src, const xdj_pictures *logo, xdj_out_fn out, void *ctx, xchar **written,
-            int *simplified);
+ * logo: NULL for the build's own logo. rel: a newer build from xdj_newer, or NULL for the built-in one; note: what
+ * xdj_newer said (NULL or "" for no "Looking for a newer build" line). Returns 1 on success and sets *written
+ * (malloc'd, caller frees) to the output file; 0 after a stop. *simplified (if given) gets the simplify step that made
+ * the picture fit (0 = as chosen). */
+int xdj_run(const xchar *src, const xdj_pictures *logo, const xdj_release *rel, const char *note, xdj_out_fn out,
+            void *ctx, xchar **written, int *simplified);
 
 const char *xdj_version(void);
 const char *xdj_build(void);
