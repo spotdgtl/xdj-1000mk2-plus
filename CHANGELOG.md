@@ -1,5 +1,14 @@
 # What's new
 
+## 1.3.2, 16 December 2026
+
+Install it with the 1.3 patcher: it fetches 1.3.2 by itself when you patch with internet. Use the same official `XDJ1KMK2.UPD`.
+
+### Fixes and changes
+
+- The browse list INFO column shows the track's colour as a small square before the title, as on the deck INFO page, in folded and unfolded lists
+- Tracks you've added to the TAG LIST show their title in amber in the lists (deep purple in the LIGHT theme), so you can see what you've tagged. A loaded track's title stays green
+
 ## 1.3.1, 16 December 2026
 
 Install it with the 1.3 patcher: it fetches 1.3.1 by itself when you patch with internet. Use the same official `XDJ1KMK2.UPD`.
