@@ -5,7 +5,7 @@
 > [!WARNING]
 > **Use at your own risk.** Plus changes your player's firmware. It is an independent project, not made or supported by Pioneer DJ or AlphaTheta. Test it before you play out, and keep your original update file so you can [go back to stock](#how-to-go-back-to-the-stock-firmware).
 
-<a href="https://ko-fi.com/spotdgtl"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="60" alt="Buy me a coffee at ko-fi.com"></a>
+<a href="https://ko-fi.com/spotdgtl"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="50" alt="Buy me a coffee at ko-fi.com"></a>
 
 Tips help keep new features and fixes coming.
 
@@ -412,7 +412,7 @@ Those first builds show **Ver 1.45** like the stock firmware, so the player skip
 
 XDJ-1000MK2 Plus is free. If it makes your sets better, you can [leave a tip](https://ko-fi.com/spotdgtl): tips go toward new features, bug fixes and answers to your questions. A tip is never required.
 
-<a href="https://ko-fi.com/spotdgtl"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="60" alt="Buy me a coffee at ko-fi.com"></a>
+<a href="https://ko-fi.com/spotdgtl"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="50" alt="Buy me a coffee at ko-fi.com"></a>
 
 ## Credits
 
