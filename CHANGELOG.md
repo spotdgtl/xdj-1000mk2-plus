@@ -4,10 +4,15 @@
 
 Install it with the 1.3 patcher: it fetches 1.3.1 by itself when you patch with internet. Use the same official `XDJ1KMK2.UPD`.
 
-- NEXT CUE in UTILITY: BARS, or NAMES to show your memory cue names (last, next and after) in the NEXT CUE box. Long names scroll; tracks without named memory cues show bars. The choice is kept when the player is off
-- Memory cues show their rekordbox colours on the overview, the waveform and the quick pads bar, as on the stock player
-- With 3-BAND waveforms, the track position strips use the 3-BAND colours too
-- The PLAYER number is grey and blinks until the player is linked, with an outline as on the stock player
+### New
+
+- NEXT CUE in UTILITY switches the NEXT CUE box from bar counts to your memory cue names: the one just passed, the next and the one after. Long names scroll after a short pause. Tracks with no named memory cues keep the bar counts. The choice is kept when the player is off
+
+### Fixes and changes
+
+- Memory cues show their rekordbox colours, as on the stock player, on the overview, the waveform and the quick view bar. Before, they were all red
+- With WAVEFORM COLOR set to 3-BAND, the track position strips use the 3-band colours too
+- The PLAYER number box is grey and blinks until the player is linked, and has an outline, as on the stock player
 
 ## 1.3, 15 December 2026
 
