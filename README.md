@@ -1,6 +1,6 @@
 # XDJ-1000MK2 Plus
 
-**Current version: 1.3**, released 15 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+**Current version: 1.3.1**, released 16 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
 
 > [!WARNING]
 > **Use at your own risk.** Plus changes your player's firmware. It is an independent project, not made or supported by Pioneer DJ or AlphaTheta. Test it before you play out, and keep your original update file so you can [go back to stock](#how-to-go-back-to-the-stock-firmware).
@@ -34,7 +34,7 @@ A free firmware upgrade for the Pioneer XDJ-1000MK2. It redesigns the touch scre
 
 | | |
 |---|---|
-| **Deck screen** | [Dual Waveform](#see-the-other-player-on-your-screen) · [Remaining Time](#see-the-other-player-on-your-screen) · [MS Readout](#see-the-other-player-on-your-screen) · [Phase Meters](#pick-from-three-phase-meters) · [Key Sync](#match-keys-with-one-tap) · [Key Shift](#shift-the-key-by-hand-a-semitone-at-a-time) · [Camelot Keys](#show-keys-as-camelot-numbers-or-classic-names) · [Wide Waveform](#see-more-in-the-waveforms) · [Tall Overview](#see-more-in-the-waveforms) · [3-Band Waveform](#see-more-in-the-waveforms) · [Large Time Display](#read-the-time-and-your-real-tempo-at-a-glance) · [Sync Tempo Display](#read-the-time-and-your-real-tempo-at-a-glance) · [Hide Track Title](#hide-the-track-title) |
+| **Deck screen** | [Dual Waveform](#see-the-other-player-on-your-screen) · [Remaining Time](#see-the-other-player-on-your-screen) · [MS Readout](#see-the-other-player-on-your-screen) · [Phase Meters](#pick-from-three-phase-meters) · [Key Sync](#match-keys-with-one-tap) · [Key Shift](#shift-the-key-by-hand-a-semitone-at-a-time) · [Camelot Keys](#show-keys-as-camelot-numbers-or-classic-names) · [Wide Waveform](#see-more-in-the-waveforms) · [Tall Overview](#see-more-in-the-waveforms) · [3-Band Waveform](#see-more-in-the-waveforms) · [Large Time Display](#read-the-time-and-your-real-tempo-at-a-glance) · [Sync Tempo Display](#read-the-time-and-your-real-tempo-at-a-glance) · [Hide Track Title](#hide-the-track-title) · [Memory Cue Names](#see-memory-cue-names-in-next-cue) |
 | **Hot cues and loops** | [Perform Page](#beat-jump-beat-loop-and-all-eight-hot-cues-on-one-page) · [Perform Layout](#choose-compact-or-large-pads-on-the-perform-page) · [Gate Cue](#choose-how-hot-cues-play-from-pause) · [Quick Pads](#open-hot-cues-loops-and-jumps-without-leaving-the-deck-screen) · [32-Beat Jump & Loop](#jump-and-loop-up-to-32-beats) · [Rotary Loop](#set-and-resize-loops-with-the-rotary-without-looking) · [Instant Vinyl Release](#get-back-to-full-speed-the-moment-you-let-go-of-the-jog) |
 | **Browsing** | [Full Track Lists](#see-bpm-key-length-and-artist-in-every-track-list) · [Column Switches](#choose-which-columns-the-track-list-shows) · [Full-Screen Browsing](#browse-full-screen-with-a-swipe) · [Album Covers](#see-album-covers-in-the-album-list) · [Browse Info](#see-a-tracks-details-while-you-browse) · [Track Info Page](#see-everything-about-the-loaded-track-on-one-page) · [Track Filter](#find-tracks-by-bpm-key-rating-colour-and-my-tag) · [Match Master](#list-the-tracks-that-fit-the-master-player) · [My Tag Filter](#filter-by-your-rekordbox-my-tags) · [Fast Browsing & Reverse Sort](#browse-faster-and-reverse-any-sort-with-a-tap) |
 | **Settings and touch** | [Light Theme](#choose-a-dark-or-light-screen) · [Themed Headers](#colour-the-title-strip-and-list-headers) · [Shortcut Page](#reach-the-settings-you-change-most-from-one-page) · [Tap Tempo Box](#tap-the-screen-to-change-things-without-a-menu) · [Touch Controls](#tap-the-screen-to-change-things-without-a-menu) · [Languages](#read-the-new-screens-in-your-own-language) · [Custom Boot Logo](#put-your-own-logo-or-picture-on-the-start-up-screen) |
@@ -94,6 +94,10 @@ Larger time digits, with the milliseconds beside them. With SYNC on, TEMPO shows
 ### Hide the track title
 
 Tap the eye in the title strip, beside the other player's label, to hide the loaded track's title on the deck screen, for example when you play an unreleased track. Tap it again to show the title. The title comes back when you turn the player off.
+
+### See memory cue names in NEXT CUE
+
+Set **NEXT CUE** in UTILITY to **NAMES** and the NEXT CUE box shows the names of your memory cues (the last, the next and the one after) instead of bar counts. A long name scrolls. Tracks without named memory cues still show bars. Memory cues keep their rekordbox colours on the waveforms.
 
 ### Beat jump, beat loop and all eight hot cues on one page
 
