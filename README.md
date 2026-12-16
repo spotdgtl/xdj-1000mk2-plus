@@ -85,7 +85,9 @@ Set **KEY** on the SHORTCUT page to **AUTO** (as exported), **Am** or **8A** (Ca
 
 ### See more in the waveforms
 
-The waveform is wider and scrolls smoothly, with thin beat marks as on the CDJ-3000X. An orange triangle marks where a loop starts. The track overview is taller, so breakdowns and drops are easy to spot. **3-BAND** joins BLUE and RGB, showing bass, mids and highs apart, on your waveform and the other player's.
+The waveform is wider and scrolls smoothly, with thin beat marks as on the CDJ-3000X. An orange triangle marks where a loop starts. The track overview is taller, so breakdowns and drops are easy to spot. **3-BAND** joins BLUE and RGB, showing bass, mids and highs apart, on your waveform, the other player's and the track overview.
+
+![Deck screen in 3-BAND](img/deck-3band.png)
 
 ### Read the time and your real tempo at a glance
 
