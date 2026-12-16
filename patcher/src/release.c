@@ -190,17 +190,17 @@ int xdj_newer(xdj_fetch_fn fetch, void *fctx, xdj_release *rel, char *note, size
 		NOTE("the published build could not be read, ignored");
 	if (seq <= XDJ_SEQ) NOTE("none newer");
 	if (minEngine > XDJ_ENGINE)
-		NOTE("%s (Build %s) needs a newer version of this program; get it from the project's GitHub page", ver, bld);
+		NOTE("%s needs a newer version of this program; get it from the project's GitHub page", ver);
 	if (strcmp(ssu, XDJ_STOCK_UPD_SHA) || strcmp(ssi, XDJ_STOCK_IMG_SHA))
 		NOTE("the published build is for a different file, ignored");
 	if (strncmp(name, "plus-patch-", 11) || strpbrk(name, "/\\?#%") || size <= 0)
 		NOTE("the published build could not be read, ignored");
 
 	snprintf(url, sizeof url, "%s%s", base, name);
-	if (fetch(url, (size_t)size, &blob, &blobn, fctx) != 0) NOTE("the download of %s (Build %s) failed", ver, bld);
+	if (fetch(url, (size_t)size, &blob, &blobn, fctx) != 0) NOTE("the download of %s failed", ver);
 	xdj_sha256(blob, blobn, h);
 	hex(h, 32, got);
-	if (blobn != (size_t)size || strcmp(got, psha)) NOTE("the download of %s (Build %s) was damaged, ignored", ver, bld);
+	if (blobn != (size_t)size || strcmp(got, psha)) NOTE("the download of %s was damaged, ignored", ver);
 
 	snprintf(rel->version, sizeof rel->version, "%s", ver);
 	snprintf(rel->build, sizeof rel->build, "%s", bld);
@@ -213,4 +213,70 @@ int xdj_newer(xdj_fetch_fn fetch, void *fctx, xdj_release *rel, char *note, size
 done:
 	free(raw); free(sigtext); free(blob);
 	return ok;
+}
+
+/* ---- a newer version of this program ---- */
+
+static void release_base(char *base, size_t n) {
+	const char *env = getenv("XDJ_PLUS_RELEASE_URL");
+	snprintf(base, n, "%s", env && *env ? env : XDJ_RELEASE_URL);
+	if (strlen(base) + 1 < n && base[strlen(base) - 1] != '/') strcat(base, "/");
+}
+
+int xdj_app_newer(xdj_fetch_fn fetch, void *fctx, const char *platform, xdj_appupd *u, char *note, size_t noten) {
+	unsigned char *raw = NULL, *sigtext = NULL, sig[64], pk[32];
+	size_t rawn = 0, sign = 0, siglen = 0;
+	char base[512], url[640];
+	const char *e, *j, *apps, *a;
+	int r, ok = 0;
+	size_t fl;
+
+	memset(u, 0, sizeof *u);
+	if (noten) note[0] = 0;
+	if (!xdj_downloads_enabled()) return 0;
+	release_base(base, sizeof base);
+	snprintf(url, sizeof url, "%smanifest.json", base);
+	r = fetch(url, 65536, &raw, &rawn, fctx);
+	if (r == 0) {
+		snprintf(url, sizeof url, "%smanifest.sig", base);
+		r = fetch(url, 1024, &sigtext, &sign, fctx);
+	}
+	if (r == 1) NOTE("none published");
+	if (r != 0) NOTE("could not check (no internet?)");
+	if (!b64(sigtext, sign, sig, sizeof sig, &siglen) || siglen != 64 || !unhex32(XDJ_PUBLIC_KEY, pk) ||
+	    !xdj_ed25519_verify(pk, raw, rawn, sig))
+		NOTE("not signed by this project, ignored");
+	j = (const char *)raw; e = j + rawn;
+	if (!(apps = member(j, e, "apps")) || !(a = member(apps, e, platform))) NOTE("no app in this release");
+	if (!get_str(member(a, e, "version"), e, u->version, sizeof u->version) ||
+	    !get_int(member(a, e, "build"), e, &u->build) ||
+	    !get_str(member(a, e, "file"), e, u->file, sizeof u->file) || !get_int(member(a, e, "size"), e, &u->size) ||
+	    !get_str(member(a, e, "sha256"), e, u->sha256, sizeof u->sha256) || !is_hex64(u->sha256) || u->size <= 0)
+		NOTE("the app entry could not be read, ignored");
+	fl = strlen(u->file);
+	if (strncmp(u->file, "XDJ-Plus-Firmware-Patcher-", 26) || strpbrk(u->file, "/\\?#%:") || fl < 31 ||
+	    strcmp(u->file + fl - 4, ".exe"))
+		NOTE("the app entry could not be read, ignored");
+	if (u->build <= XDJ_APP_BUILD) NOTE("this app is up to date");
+	ok = 1;
+done:
+	if (!ok) memset(u, 0, sizeof *u);
+	free(raw); free(sigtext);
+	return ok;
+}
+
+int xdj_app_download(xdj_fetch_fn fetch, void *fctx, const xdj_appupd *u, unsigned char **body, size_t *len) {
+	char base[512], url[700], got[65];
+	unsigned char h[32], *b = NULL;
+	size_t n = 0;
+	*body = NULL; *len = 0;
+	if (!u->file[0] || u->size <= 0) return 0;
+	release_base(base, sizeof base);
+	snprintf(url, sizeof url, "%s%s", base, u->file);
+	if (fetch(url, (size_t)u->size, &b, &n, fctx) != 0) return 0;
+	xdj_sha256(b, n, h);
+	hex(h, 32, got);
+	if (n != (size_t)u->size || strcmp(got, u->sha256)) { free(b); return 0; }
+	*body = b; *len = n;
+	return 1;
 }

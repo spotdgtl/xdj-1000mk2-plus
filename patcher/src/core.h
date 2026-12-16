@@ -47,6 +47,21 @@ int xdj_downloads_enabled(void);   /* built with the project's public key */
  * check was made). $XDJ_PLUS_RELEASE_URL replaces the built-in address (for testing; signatures still required). */
 int xdj_newer(xdj_fetch_fn fetch, void *fctx, xdj_release *rel, char *note, size_t noten);
 void xdj_release_free(xdj_release *rel);
+
+/* ---- a newer version of this program (the manifest's "apps" entry; signed like the builds) ---- */
+#define XDJ_APP_BUILD 1   /* this program's own build number: raise it by one for every app release */
+typedef struct {
+	char version[32];
+	long build;
+	char file[128];          /* e.g. XDJ-Plus-Firmware-Patcher-1.4.exe, on the same release as the manifest */
+	long size;
+	char sha256[65];
+} xdj_appupd;
+/* 1: the release offers a newer build of this program for platform ("windows"), in *u. 0: none (note says why).
+ * Read whatever the manifest's format, so an old program can always be told about a new one. */
+int xdj_app_newer(xdj_fetch_fn fetch, void *fctx, const char *platform, xdj_appupd *u, char *note, size_t noten);
+/* Downloads u->file and checks its size and sha256 against the signed manifest. 1: *body (malloc'd) holds it. */
+int xdj_app_download(xdj_fetch_fn fetch, void *fctx, const xdj_appupd *u, unsigned char **body, size_t *len);
 int xdj_ed25519_verify(const unsigned char pk[32], const unsigned char *m, size_t n, const unsigned char sig[64]);
 void xdj_sha512(const unsigned char *d, size_t n, unsigned char out[64]);
 

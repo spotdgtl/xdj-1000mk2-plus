@@ -106,6 +106,20 @@ int main(int argc, char **argv) {
 	char note[256] = "";
 	char *w = NULL;
 	xdj_pictures pics;
+	if (argc == 3 && !strcmp(argv[1], "--app-check")) {
+		/* test only: what the Windows app does at start. Writes the verified new program to argv[2]. */
+		xdj_appupd u;
+		unsigned char *b;
+		size_t n;
+		FILE *f;
+		if (!xdj_app_newer(curl_fetch, NULL, "windows", &u, note, sizeof note)) { printf("app: %s\n", note); return 3; }
+		printf("app: %s (build %ld) offered, %s, %ld bytes\n", u.version, u.build, u.file, u.size);
+		if (!xdj_app_download(curl_fetch, NULL, &u, &b, &n)) { printf("app: download failed or damaged\n"); return 4; }
+		if (!(f = fopen(argv[2], "wb")) || fwrite(b, 1, n, f) != n || fclose(f)) return 5;
+		printf("app: downloaded and checked, %zu bytes\n", n);
+		free(b);
+		return 0;
+	}
 	for (i = 1; i < argc; i++) {
 		if (!strcmp(argv[i], "--logo") && i + 1 < argc) logo = argv[++i];
 		else if (!strcmp(argv[i], "--offline")) offline = 1;

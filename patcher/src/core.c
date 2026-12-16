@@ -358,7 +358,7 @@ static unsigned long le32(const unsigned char *b) {
 static void check_official(Ctx *c, const unsigned char *raw, size_t n) {
 	char h[65];
 	shahex(raw, n, h);
-	if (!strcmp(h, XDJ_NEW_UPD_SHA)) stop(c, "this file is already XDJ-1000MK2 Plus, Build %s.", XDJ_BUILD);
+	if (!strcmp(h, XDJ_NEW_UPD_SHA)) stop(c, "this file is already XDJ-1000MK2 Plus %s.", XDJ_VERSION);
 	if (strcmp(h, XDJ_STOCK_UPD_SHA))
 		stop(c, "NOT official v1.45\nDownload the v1.45 update for the XDJ-1000MK2 from Pioneer DJ's support site\n"
 		        "and try again.");
@@ -385,19 +385,19 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, const xd
 	check_official(c, raw, n);
 	if (rel || (note && *note)) {
 		step(c, "Looking for a newer build");
-		if (rel) line(c, "%s (Build %s), downloaded", rel->version, rel->build);
-		else line(c, "%s; using %s (Build %s)", note, XDJ_VERSION, XDJ_BUILD);
+		if (rel) line(c, "%s, downloaded", rel->version);
+		else line(c, "%s; using %s", note, XDJ_VERSION);
 	}
 	{
-		const char *B = rel ? rel->build : XDJ_BUILD, *NEW_UPD = rel ? rel->upd_sha : XDJ_NEW_UPD_SHA,
+		const char *B = rel ? rel->version : XDJ_VERSION, *NEW_UPD = rel ? rel->upd_sha : XDJ_NEW_UPD_SHA,
 		           *NEW_IMG = rel ? rel->img_sha : XDJ_NEW_IMG_SHA;
-	if (logo && rel && !rel->picture) stop(c, "Build %s has no room for a start-up picture.", B);
+	if (logo && rel && !rel->picture) stop(c, "Plus %s has no room for a start-up picture.", B);
 	dir = join(c, absdir(c, src), XDJ_OUT_DIR);
 	outp = join(c, dir, XDJ_OUT_NAME);
 	/* With a custom picture the expected file is only known after building, so that check comes at the end. */
 	if (!logo) {
 		char what[64];
-		snprintf(what, sizeof what, "is Build %s.", B);
+		snprintf(what, sizeof what, "is Plus %s.", B);
 		if (existing(c, outp, NEW_UPD, what)) return outp;
 	}
 
@@ -512,8 +512,8 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, const xd
 
 	step(c, "Checking the result");
 	if (!logo) {
-		if (rl != n || !sha_is(result, rl, NEW_UPD)) stop(c, "does NOT match Build %s.", B);
-		line(c, "matches Build %s, OK", B);
+		if (rl != n || !sha_is(result, rl, NEW_UPD)) stop(c, "does NOT match Plus %s.", B);
+		line(c, "matches Plus %s, OK", B);
 		want = NEW_UPD;
 	} else {
 		/* No published hash for a custom picture: unpack what was built and compare it with the intended program,
@@ -542,11 +542,11 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, const xd
 			      memcmp(result + end, raw + end, n - end) ||
 			      crc_hqx(result + u.mainOff, u.mainLen - 2) != (result[end - 2] | result[end - 1] << 8);
 		}
-		if (bad) stop(c, "does NOT unpack to Build %s with your %s.", B, logo->kind == XDJ_FULL ? "picture" : "logo");
-		line(c, "Build %s with your %s, OK", B, logo->kind == XDJ_FULL ? "picture" : "logo");
+		if (bad) stop(c, "does NOT unpack to Plus %s with your %s.", B, logo->kind == XDJ_FULL ? "picture" : "logo");
+		line(c, "Plus %s with your %s, OK", B, logo->kind == XDJ_FULL ? "picture" : "logo");
 		shahex(result, rl, wantBuf);
 		want = wantBuf;
-		snprintf(what, sizeof what, "is Build %s with this %s.", B, logo->kind == XDJ_FULL ? "picture" : "logo");
+		snprintf(what, sizeof what, "is Plus %s with this %s.", B, logo->kind == XDJ_FULL ? "picture" : "logo");
 		if (existing(c, outp, want, what)) return outp;
 	}
 
@@ -565,7 +565,7 @@ int xdj_run(const xchar *src, const xdj_pictures *logo, const xdj_release *rel, 
 	if (!c) return 0;
 	c->out = out; c->octx = octx;
 	if (simplified) *simplified = 0;
-	line(c, "XDJ-1000MK2 Plus patcher, version %s (Build %s)\n", XDJ_VERSION, XDJ_BUILD);
+	line(c, "XDJ-1000MK2 Plus patcher, version %s\n", XDJ_VERSION);
 	if (setjmp(c->stop) == 0) {
 		xchar *p = patch(c, src, logo, rel, note, simplified);
 		size_t k = (xlen(p) + 1) * sizeof(xchar);
