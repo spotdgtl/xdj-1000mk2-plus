@@ -1,5 +1,7 @@
 # XDJ-1000MK2 Plus
 
+A free firmware upgrade for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have, including the other player's waveform on your screen, key sync, all eight hot cues on one page and full-screen browsing.
+
 **Current version: 1.3.2**, released 16 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
 
 > [!WARNING]
@@ -8,27 +10,6 @@
 <a href="https://ko-fi.com/spotdgtl"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="50" alt="Buy me a coffee at ko-fi.com"></a>
 
 Tips help keep new features and fixes coming.
-
-A free firmware upgrade for the Pioneer XDJ-1000MK2. It redesigns the touch screen and adds:
-
-- The other player's waveform and remaining time on your screen
-- Key sync, key shift and Camelot keys
-- Beat jump, beat loop and all eight hot cues on one page, with compact or large pads
-- Quick pads for hot cues, loops and jumps on the deck screen
-- Jumps and loops up to 32 beats, and loops set with the rotary
-- A 3-band waveform, a taller track overview and a larger time display
-- BPM, key, length and artist in every track list
-- Full-screen browsing with a swipe
-- A full-screen TRACK FILTER with MY TAG, and MATCH MASTER to list the tracks that fit the master player
-- Track details beside the list and on a TRACK INFORMATION page
-- Album covers in the ALBUM list
-- exFAT USB sticks, with cues saved to them
-- WAV files the stock player refuses
-- Error messages that say what is wrong and how to fix it
-- An instant vinyl release
-- A light theme for every screen
-- The title strip and list headers in your BACKGROUND COLOR
-- A SHORTCUT page, and the new screens in your language
 
 ## Contents
 
