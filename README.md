@@ -15,11 +15,11 @@ Tips help keep new features and fixes coming.
 
 | | |
 |---|---|
-| **Deck screen** | [Dual Waveform](#see-the-other-player-on-your-screen) · [Remaining Time](#see-the-other-player-on-your-screen) · [MS Readout](#see-the-other-player-on-your-screen) · [Phase Meters](#pick-from-three-phase-meters) · [Key Sync](#match-keys-with-one-tap) · [Key Shift](#shift-the-key-by-hand-a-semitone-at-a-time) · [Camelot Keys](#show-keys-as-camelot-numbers-or-classic-names) · [Wide Waveform](#see-more-in-the-waveforms) · [Tall Overview](#see-more-in-the-waveforms) · [3-Band Waveform](#see-more-in-the-waveforms) · [Large Time Display](#read-the-time-and-your-real-tempo-at-a-glance) · [Sync Tempo Display](#read-the-time-and-your-real-tempo-at-a-glance) · [Hide Track Title](#hide-the-track-title) · [Memory Cue Names](#see-memory-cue-names-in-next-cue) |
-| **Hot cues and loops** | [Perform Page](#beat-jump-beat-loop-and-all-eight-hot-cues-on-one-page) · [Perform Layout](#choose-compact-or-large-pads-on-the-perform-page) · [Gate Cue](#choose-how-hot-cues-play-from-pause) · [Quick Pads](#open-hot-cues-loops-and-jumps-without-leaving-the-deck-screen) · [32-Beat Jump & Loop](#jump-and-loop-up-to-32-beats) · [Rotary Loop](#set-and-resize-loops-with-the-rotary-without-looking) · [Instant Vinyl Release](#get-back-to-full-speed-the-moment-you-let-go-of-the-jog) |
-| **Browsing** | [Full Track Lists](#see-bpm-key-length-and-artist-in-every-track-list) · [Column Switches](#choose-which-columns-the-track-list-shows) · [Full-Screen Browsing](#browse-full-screen-with-a-swipe) · [Album Covers](#see-album-covers-in-the-album-list) · [Browse Info](#see-a-tracks-details-while-you-browse) · [Track Info Page](#see-everything-about-the-loaded-track-on-one-page) · [Track Filter](#find-tracks-by-bpm-key-rating-colour-and-my-tag) · [Match Master](#list-the-tracks-that-fit-the-master-player) · [My Tag Filter](#filter-by-your-rekordbox-my-tags) · [Fast Browsing & Reverse Sort](#browse-faster-and-reverse-any-sort-with-a-tap) |
-| **Settings and touch** | [Light Theme](#choose-a-dark-or-light-screen) · [Themed Headers](#colour-the-title-strip-and-list-headers) · [Shortcut Page](#reach-the-settings-you-change-most-from-one-page) · [Tap Tempo Box](#tap-the-screen-to-change-things-without-a-menu) · [Touch Controls](#tap-the-screen-to-change-things-without-a-menu) · [Languages](#read-the-new-screens-in-your-own-language) · [Custom Boot Logo](#put-your-own-logo-or-picture-on-the-start-up-screen) |
-| **Files and errors** | [exFAT Support](#use-exfat-usb-sticks-and-save-cues-to-them) · [WAV Extensible Support](#play-wav-files-the-stock-player-refuses) · [Error Reasons](#see-why-a-track-will-not-load-and-what-to-do) · [Emergency Loop Alert](#clear-emergency-loop-warnings) |
+| **Deck screen** | [Dual Waveform](#see-the-other-players-waveform) · [Remaining Time](#see-the-other-players-waveform) · [MS Readout](#see-the-other-players-waveform) · [Phase Meters](#three-phase-meters) · [Key Sync](#one-tap-key-sync) · [Key Shift](#key-shift-in-semitones) · [Camelot Keys](#camelot-or-classic-keys) · [Wide Waveform](#wider-waveforms-with-3-band) · [Tall Overview](#wider-waveforms-with-3-band) · [3-Band Waveform](#wider-waveforms-with-3-band) · [Large Time Display](#larger-time-and-real-tempo) · [Sync Tempo Display](#larger-time-and-real-tempo) · [Hide Track Title](#hide-the-track-title) · [Memory Cue Names](#memory-cue-names-in-next-cue) |
+| **Hot cues and loops** | [Perform Page](#jumps-loops-and-hot-cues-on-one-page) · [Perform Layout](#compact-or-large-perform-pads) · [Gate Cue](#gate-cue-for-hot-cues) · [Quick Pads](#quick-pads-on-the-deck-screen) · [32-Beat Jump & Loop](#jumps-and-loops-up-to-32-beats) · [Rotary Loop](#set-loops-with-the-rotary) · [Instant Vinyl Release](#instant-vinyl-release) |
+| **Browsing** | [Full Track Lists](#bpm-key-and-length-in-every-list) · [Column Switches](#choose-the-track-list-columns) · [Full-Screen Browsing](#swipe-for-full-screen-browsing) · [Album Covers](#covers-in-the-album-list) · [Browse Info](#track-details-while-you-browse) · [Track Info Page](#full-track-information-page) · [Track Filter](#full-screen-track-filter) · [Match Master](#match-tracks-to-the-master-player) · [My Tag Filter](#filter-by-rekordbox-my-tags) · [Fast Browsing & Reverse Sort](#faster-lists-and-reverse-sort) |
+| **Settings and touch** | [Light Theme](#dark-and-light-themes) · [Themed Headers](#coloured-title-strip-and-headers) · [Shortcut Page](#quick-settings-on-the-shortcut-page) · [Tap Tempo Box](#touch-controls-without-menus) · [Touch Controls](#touch-controls-without-menus) · [Languages](#new-screens-in-your-language) · [Custom Boot Logo](#your-own-start-up-logo-or-picture) |
+| **Files and errors** | [exFAT Support](#exfat-sticks-with-cue-saving) · [WAV Extensible Support](#play-wav-files-stock-refuses) · [Error Reasons](#clear-reasons-when-a-track-wont-load) · [Emergency Loop Alert](#emergency-loop-warnings-explained) |
 | **Getting started** | [How to Install](#how-to-install) · [Updates](#updates) · [Back to Stock](#how-to-go-back-to-the-stock-firmware) · [Support the Project](#support-the-project) · [What's New](CHANGELOG.md) |
 
 ## Before and after
@@ -34,7 +34,7 @@ Tips help keep new features and fixes coming.
 
 ## Features
 
-### See the other player on your screen
+### See the other player's waveform
 
 The linked player's waveform scrolls in a band above yours, on the same scale, so beats in time line up and drift is easy to see. The title row shows its BPM, key and time left, and a small read-out shows how many milliseconds apart the beats are. Its label, such as P1, is in that player's colour, and the eye beside it hides your track's title.
 
@@ -42,7 +42,7 @@ On the master player the band shows MASTER PLAYER, as on the stock player. To se
 
 ![Deck screen with the second player's waveform above](img/deck.png)
 
-### Pick from three phase meters
+### Three phase meters
 
 Choose a view for the top of the deck screen on the SHORTCUT page.
 
@@ -50,27 +50,27 @@ Choose a view for the top of the deck screen on the SHORTCUT page.
 |:---:|:---:|:---:|
 | <img src="img/phase-meter-1.png" width="270" alt="Phase meter type 1"> | <img src="img/phase-meter-2.png" width="270" alt="Phase meter type 2"> | <img src="img/phase-meter-3.png" width="270" alt="Phase meter type 3"> |
 
-### Match keys with one tap
+### One-tap key sync
 
 Tap the key to shift your track to the nearest key that fits the other player's; tap again to go back. Green means the keys match, grey that they do not, amber that something changed.
 
 ![Key display states](img/keysync.png)
 
-### Shift the key by hand, a semitone at a time
+### Key shift in semitones
 
 Hold **TIME MODE / AUTO CUE** and press **TRACK SEARCH** to shift the key a semitone up or down, up to six, at the same tempo. Hold TIME MODE and press **MASTER TEMPO** to go back. The shift shows after the key, such as "Am +2".
 
-### Show keys as Camelot numbers or classic names
+### Camelot or classic keys
 
 Set **KEY** on the SHORTCUT page to **AUTO** (as exported), **Am** or **8A** (Camelot). Every key on the screens follows it.
 
-### See more in the waveforms
+### Wider waveforms with 3-BAND
 
 The waveform is wider and scrolls smoothly, with thin beat marks as on the CDJ-3000X. An orange triangle marks where a loop starts. The track overview is taller, so breakdowns and drops are easy to spot. **3-BAND** joins BLUE and RGB, showing bass, mids and highs apart, on your waveform, the other player's and the track overview.
 
 ![Deck screen in 3-BAND](img/deck-3band.png)
 
-### Read the time and your real tempo at a glance
+### Larger time and real tempo
 
 Larger time digits, with the milliseconds beside them. With SYNC on, TEMPO shows the tempo you are playing at, and your slider's position beneath it, such as "SLIDER +1.40".
 
@@ -78,27 +78,27 @@ Larger time digits, with the milliseconds beside them. With SYNC on, TEMPO shows
 
 Tap the eye in the title strip, beside the other player's label, to hide the loaded track's title on the deck screen, for example when you play an unreleased track. Tap it again to show the title. The title comes back when you turn the player off.
 
-### See memory cue names in NEXT CUE
+### Memory cue names in NEXT CUE
 
 Set **NEXT CUE** in UTILITY to **NAMES** and the NEXT CUE box shows the names of your memory cues (the last, the next and the one after) instead of bar counts. A long name scrolls. Tracks without named memory cues still show bars. Memory cues keep their rekordbox colours on the waveforms.
 
-### Beat jump, beat loop and all eight hot cues on one page
+### Jumps, loops and hot cues on one page
 
 PERFORM shows all three at once, so you never switch pad modes mid-mix. Each hot cue shows where it sits in the track.
 
 ![PERFORM page](img/perform.png)
 
-### Choose compact or large pads on the PERFORM page
+### Compact or large PERFORM pads
 
 The page above is the **COMPACT** layout. For bigger keys, closer to the stock player, set **PERFORM LAYOUT** in UTILITY to **LARGE**: BEAT JUMP on the bottom row, and a top row that switches between hot cues and loops.
 
 ![PERFORM page, LARGE layout](img/perform-large.png)
 
-### Choose how hot cues play from pause
+### GATE CUE for hot cues
 
 From pause, a hot cue plays while you hold it. To have it play on, as on the stock player, tap the **GATE CUE** pill above A.HOT CUE, or set **GATE CUE** in UTILITY to **OFF**.
 
-### Open hot cues, loops and jumps without leaving the deck screen
+### Quick pads on the deck screen
 
 Tap **NEXT CUE** and hot cue pads A to H replace the track position strip. Tap again for BEAT JUMP, again for BEAT LOOP, and once more to close. A slim bar above the pads shows the waveform; tap it to search. The pads follow PERFORM LAYOUT and also work on BROWSE, INFO and TAG LIST.
 
@@ -108,11 +108,11 @@ Tap **NEXT CUE** and hot cue pads A to H replace the track position strip. Tap a
 |:---:|:---:|
 | <img src="img/quick-jump.png" width="400" alt="Quick pads in BEAT JUMP"> | <img src="img/quick-loop.png" width="400" alt="Quick pads in BEAT LOOP, with a 4-beat loop playing"> |
 
-### Jump and loop up to 32 beats
+### Jumps and loops up to 32 beats
 
 Beat jump runs from 1 to 32 beats, and a playing loop moves by up to 32 (stock: 4). Beat loop runs from 1/4 to 32 beats (stock: 1/2 to 16).
 
-### Set and resize loops with the rotary, without looking
+### Set loops with the rotary
 
 1. Hold **TAG TRACK/REMOVE** and turn the rotary to pick a size, 1/4 to 32 beats.
 2. Still holding, push the rotary to start the loop.
@@ -123,23 +123,23 @@ While you hold the button, the waveform shows the loop size. A short press still
 
 ![Loop size shown on the waveform](img/loop.png)
 
-### Get back to full speed the moment you let go of the jog
+### Instant vinyl release
 
 In VINYL mode, letting go of the jog or pressing PLAY brings the track straight back to full speed. Choose **INSTANT** or **KNOB** (stock) under VINYL RELEASE on the SHORTCUT page.
 
-### See BPM, key, length and artist in every track list
+### BPM, key and length in every list
 
 Every track shows its BPM, key, length and artist, in larger text, with the selected row in blue and the loaded track highlighted.
 
 ![Track list](img/browse-list.png)
 
-### Choose which columns the track list shows
+### Choose the track list columns
 
 Press MENU in a track list to switch ARTIST, BPM, KEY and TIME on or off. The title takes the room you free.
 
 ![COLUMNS panel](img/columns.png)
 
-### Browse full screen with a swipe
+### Swipe for full-screen browsing
 
 Swipe down on a list for 12 rows instead of 7; the deck info folds into one line with the waveform, time left, BPM and a MASTER key. Swipe up to bring it back. Every list folds, over LINK too.
 
@@ -149,23 +149,23 @@ With INFO on, the info column grows to show the track's comment. The deck's INFO
 
 ![Full-screen browsing with INFO on](img/info-full.png)
 
-### See album covers in the ALBUM list
+### Covers in the ALBUM list
 
 BROWSE > ALBUM shows each album's cover where the stock player shows a disc, also over LINK.
 
-### See a track's details while you browse
+### Track details while you browse
 
 With INFO on in BROWSE, the selected track's BPM, key, length, rating, cues, artist, album and genre appear beside the list.
 
 ![Track info beside the list](img/info.png)
 
-### See everything about the loaded track on one page
+### Full track information page
 
 INFO on the deck screen shows everything about the loaded track on one page, including its file format, such as "WAV 24-bit 48 kHz", its colour and its comment. Open the album or genre from here to go to its list.
 
 ![TRACK INFORMATION page](img/info-page.png)
 
-### Find tracks by BPM, key, rating, colour and MY TAG
+### Full-screen TRACK FILTER
 
 Hold **TRACK FILTER** in a track list for a full-screen filter page with large buttons:
 
@@ -180,21 +180,21 @@ Tick the lines you want. **MATCHES** counts the tracks that fit, and **CLOSE** l
 
 On the deck screen, hold **TRACK FILTER** to open this page.
 
-### List the tracks that fit the master player
+### Match tracks to the master player
 
 Tap **MATCH MASTER** on the filter page to take the master player's BPM and key as you hear them. It follows the master's next track while it is on. For one-press access, set **TRACK FILTER TAP** in UTILITY to **MATCH MASTER**: a short press of TRACK FILTER on the deck screen then lists the matching tracks.
 
-### Filter by your rekordbox My Tags
+### Filter by rekordbox My Tags
 
 MY TAG shows your four rekordbox My Tag categories side by side. Tick the tags you want and set each category to **AND** or **OR**.
 
 ![MY TAG page](img/mytag.png)
 
-### Browse faster and reverse any sort with a tap
+### Faster lists and reverse sort
 
 Lists open as fast as on the stock player and scroll smoothly, also over LINK. Tap the sort name at the top of a list to reverse it, such as highest BPM first.
 
-### Choose a dark or light screen
+### Dark and light themes
 
 Set **THEME** in UTILITY to **LIGHT** for a light screen everywhere, or keep **DARK**. Colours, waveforms and covers stay as they are.
 
@@ -204,7 +204,7 @@ Set **THEME** in UTILITY to **LIGHT** for a light screen everywhere, or keep **D
 | **PERFORM** | ![PERFORM page in DARK](img/dark-perform.png) | ![PERFORM page in LIGHT](img/light-perform.png) |
 | **TRACK LIST** | ![Track list in DARK](img/dark-browse.png) | ![Track list in LIGHT](img/light-browse.png) |
 
-### Colour the title strip and list headers
+### Coloured title strip and headers
 
 In BROWSE, press **BACK** until the list shows USB, press **MENU** and choose **BACKGROUND COLOR**. The title strip and list headers take the colour, in the stock player's shades. Over LINK, another player's lists show that player's colour.
 
@@ -214,7 +214,7 @@ In BROWSE, press **BACK** until the list shows USB, press **MENU** and choose **
 
 ![The title strip in each BACKGROUND COLOR, in DARK and LIGHT](img/header-colours.png)
 
-### Reach the settings you change most from one page
+### Quick settings on the SHORTCUT page
 
 SHORTCUT opens the settings you change most during a set:
 
@@ -224,7 +224,7 @@ SHORTCUT opens the settings you change most during a set:
 
 ![SHORTCUT page](img/shortcut.png)
 
-### Tap the screen to change things without a menu
+### Touch controls without menus
 
 | Tap | To |
 |---|---|
@@ -238,7 +238,7 @@ SHORTCUT opens the settings you change most during a set:
 | NEXT CUE | Open the quick pads, switch them to BEAT JUMP and BEAT LOOP, then close them |
 | A list's sort name | Reverse the order |
 
-### Use exFAT USB sticks and save cues to them
+### exFAT sticks, with cue saving
 
 Use exFAT sticks and drives as well as FAT32, and save hot cues and memory points to them.
 
@@ -247,11 +247,11 @@ Use exFAT sticks and drives as well as FAT32, and save hot cues and memory point
 
 Built on the exFAT layer of Audi Étoffe's [XDJ-1000MK2 Firmware Patcher](https://github.com/AudiEtoffe/xdj-1000mk2-firmware-patcher), which reads exFAT sticks; Plus adds saving.
 
-### Play WAV files the stock player refuses
+### Play WAV files stock refuses
 
 Some programs write WAV files the stock player refuses (E-8305). Plus plays them if the audio is 16 or 24-bit, 44.1 or 48 kHz.
 
-### See why a track will not load, and what to do
+### Clear reasons when a track won't load
 
 Where the stock player shows only "Unsupported file format." or a code, the ERROR card says what is wrong and what to do:
 
@@ -269,15 +269,15 @@ Where the stock player shows only "Unsupported file format." or a code, the ERRO
 
 These are in English only.
 
-### Clear EMERGENCY LOOP warnings
+### EMERGENCY LOOP warnings explained
 
 If the player goes into EMERGENCY LOOP, a red bar under the track position strip tells you why.
 
-### Read the new screens in your own language
+### New screens in your language
 
 The new screens follow the LANGUAGE setting in UTILITY. A few short labels, such as NO USB, stay in English.
 
-### Put your own logo or picture on the start-up screen
+### Your own start-up logo or picture
 
 Replace the Pioneer DJ start-up logo with your own logo or a full-screen picture (see [How to install](#1-patch-the-firmware)).
 
