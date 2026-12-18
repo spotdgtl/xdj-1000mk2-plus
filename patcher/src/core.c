@@ -37,6 +37,7 @@ typedef struct {
 	void *octx;
 	void *allocs[64];
 	int nalloc;
+	int replacing;   /* the output folder holds an older Plus file, which the new one replaces */
 } Ctx;
 
 static void say(Ctx *c, const char *s) { c->out(s, c->octx); }
@@ -213,17 +214,23 @@ static void readsrc(Ctx *c, const xchar *src, unsigned char **raw, size_t *n) {
 	if (slurp(c, src, raw, n, why, sizeof why)) stop(c, "could not read it (%s).", why);
 }
 
-/* The patcher's "Already done" / "already exists and is a different file" check. Returns 1 if already done. */
+static int is_plus(const unsigned char *raw, size_t n);
+
+/* The patcher's "Already done" check. Returns 1 if the output is already the wanted file. An older Plus file there is
+ * replaced when the new one is written; anything else stops. */
 static int existing(Ctx *c, const xchar *outp, const char *want, const char *what) {
 	unsigned char *d;
 	size_t n;
 	char why[512];
 	if (!exists(outp)) return 0;
-	if (slurp(c, outp, &d, &n, why, sizeof why) == 0 && sha_is(d, n, want)) {
+	if (slurp(c, outp, &d, &n, why, sizeof why))
+		stop(c, "\n%s is in the way (%s).\nMove it away and try again.", utf8(c, outp), why);
+	if (sha_is(d, n, want)) {
 		line(c, "\nAlready done: %s %s", utf8(c, outp), what);
 		return 1;
 	}
-	stop(c, "\n%s already exists and is a different file.\nMove it away and try again.", utf8(c, outp));
+	if (is_plus(d, n)) { drop(c, d); c->replacing = 1; return 0; }
+	stop(c, "\n%s already exists and is not a Plus file.\nMove it away and try again.", utf8(c, outp));
 	return 0;
 }
 
@@ -236,8 +243,11 @@ static void put(Ctx *c, const unsigned char *d, size_t n, const xchar *dir, cons
 	size_t bn;
 	memcpy(part, outp, k * sizeof(xchar));
 	part[k] = '.'; part[k + 1] = 'p'; part[k + 2] = 'a'; part[k + 3] = 'r'; part[k + 4] = 't'; part[k + 5] = 0;
-	if (mkdir_one(dir, why, sizeof why) || spill(part, d, n, why, sizeof why))
+	if (mkdir_one(dir, why, sizeof why)) stop(c, "the file could not be written (%s).", why);
+	if (spill(part, d, n, why, sizeof why)) {
+		xremove(part);
 		stop(c, "the file could not be written (%s).", why);
+	}
 	if (slurp(c, part, &back, &bn, why, sizeof why) || !sha_is(back, bn, want)) {
 		xremove(part);
 		stop(c, "the file could not be written correctly.");
@@ -355,10 +365,21 @@ static unsigned long le32(const unsigned char *b) {
 	return (unsigned long)b[0] | (unsigned long)b[1] << 8 | (unsigned long)b[2] << 16 | (unsigned long)b[3] << 24;
 }
 
+/* A Plus update file of any build: the MAIN block's header carries '+' at byte 24 (stock has a space). */
+static int is_plus(const unsigned char *raw, size_t n) {
+	size_t l1, l2, v;
+	if (!crlf(raw, n < 64 ? n : 64, 0, &l1) || !mainlen(raw, l1, &v) || !crlf(raw, n, l1 + 2, &l2) || l2 > l1 + 66)
+		return 0;
+	return l2 + 2 + XDJ_HDR_LEN <= n && !memcmp(raw + l2 + 2, "XDJ-1000MK2 MAIN", 16) && raw[l2 + 2 + 24] == '+';
+}
+
 static void check_official(Ctx *c, const unsigned char *raw, size_t n) {
 	char h[65];
 	shahex(raw, n, h);
-	if (!strcmp(h, XDJ_NEW_UPD_SHA)) stop(c, "this file is already XDJ-1000MK2 Plus %s.", XDJ_VERSION);
+	if (!strcmp(h, XDJ_NEW_UPD_SHA) || is_plus(raw, n))
+		stop(c, "this file is already XDJ-1000MK2 Plus.\nUse the official v1.45 file you downloaded from Pioneer DJ.");
+	if (strcmp(h, XDJ_STOCK_UPD_SHA) && n >= 4 && !memcmp(raw, "PK\x03\x04", 4))
+		stop(c, "this is a zip file. Unzip it first, then choose the XDJ1KMK2.UPD inside.");
 	if (strcmp(h, XDJ_STOCK_UPD_SHA))
 		stop(c, "NOT official v1.45\nDownload the v1.45 update for the XDJ-1000MK2 from Pioneer DJ's support site\n"
 		        "and try again.");
@@ -366,6 +387,13 @@ static void check_official(Ctx *c, const unsigned char *raw, size_t n) {
 }
 
 /* ---- patch ---- */
+
+/* After a failed check for a newer build: say that the file is the built-in one and a newer one may exist. */
+static void builtin_note(Ctx *c, int failed) {
+	if (failed)
+		line(c, "\nNote: this file is Plus %s, built into this program, because the check for a\n"
+		        "newer version failed. Patch again with internet to get the newest version.", XDJ_VERSION);
+}
 
 static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, const xdj_release *rel, const char *note,
                     int *simplified) {
@@ -378,6 +406,7 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, const xd
 	int *recOf;
 	const char *want;
 	char wantBuf[65];
+	int failed = !rel && note && *note && strcmp(note, "none newer");
 	Upd u;
 
 	step(c, "Checking your file");
@@ -398,7 +427,7 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, const xd
 	if (!logo) {
 		char what[64];
 		snprintf(what, sizeof what, "is Plus %s.", B);
-		if (existing(c, outp, NEW_UPD, what)) return outp;
+		if (existing(c, outp, NEW_UPD, what)) { builtin_note(c, failed); return outp; }
 	}
 
 	step(c, "Unpacking");
@@ -547,11 +576,12 @@ static xchar *patch(Ctx *c, const xchar *src, const xdj_pictures *logo, const xd
 		shahex(result, rl, wantBuf);
 		want = wantBuf;
 		snprintf(what, sizeof what, "is Plus %s with this %s.", B, logo->kind == XDJ_FULL ? "picture" : "logo");
-		if (existing(c, outp, want, what)) return outp;
+		if (existing(c, outp, want, what)) { builtin_note(c, failed); return outp; }
 	}
 
 	put(c, result, rl, dir, outp, want);
-	line(c, "\nWrote: %s", utf8(c, outp));
+	line(c, "\nWrote: %s%s", utf8(c, outp), c->replacing ? " (it replaced the older Plus file)" : "");
+	builtin_note(c, failed);
 	line(c, "\nNext: copy that file to an empty FAT32 USB stick and update the\nplayer the usual way.");
 	return outp;
 	}

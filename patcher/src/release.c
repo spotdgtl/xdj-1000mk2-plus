@@ -167,7 +167,7 @@ int xdj_newer(xdj_fetch_fn fetch, void *fctx, xdj_release *rel, char *note, size
 		snprintf(url, sizeof url, "%smanifest.sig", base);
 		r = fetch(url, 1024, &sigtext, &sign, fctx);
 	}
-	if (r == 1) NOTE("none published");
+	if (r == 1) NOTE("could not check (the server answered with an error)");
 	if (r != 0) NOTE("could not check (no internet?)");
 	if (!b64(sigtext, sign, sig, sizeof sig, &siglen) || siglen != 64 || !unhex32(XDJ_PUBLIC_KEY, pk) ||
 	    !xdj_ed25519_verify(pk, raw, rawn, sig))
@@ -222,6 +222,12 @@ static void release_base(char *base, size_t n) {
 	snprintf(base, n, "%s", env && *env ? env : XDJ_RELEASE_URL);
 	if (strlen(base) + 1 < n && base[strlen(base) - 1] != '/') strcat(base, "/");
 }
+
+/* XDJ_APP_BUILD as text inside the program, so publish/mk_manifest.py reads the app build from the .exe itself instead
+ * of a number typed by hand (a typed number higher than this one would offer the same update again and again). */
+#define XDJ_STR2(x) #x
+#define XDJ_STR(x) XDJ_STR2(x)
+const char xdj_app_build_mark[] = "XDJ-APP-BUILD=" XDJ_STR(XDJ_APP_BUILD) ";";
 
 int xdj_app_newer(xdj_fetch_fn fetch, void *fctx, const char *platform, xdj_appupd *u, char *note, size_t noten) {
 	unsigned char *raw = NULL, *sigtext = NULL, sig[64], pk[32];

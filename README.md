@@ -299,7 +299,7 @@ No firmware is provided here. You download the official firmware from AlphaTheta
 
 **On Windows**
 
-1. Download `XDJ-Plus-Firmware-Patcher-1.3.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It runs on 64-bit Windows 10 and 11, with nothing to install.
+1. Download `XDJ-Plus-Firmware-Patcher-1.3.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is made for 64-bit Windows 10 and 11, with nothing to install, but has not been tested on a Windows PC yet.
 2. Open it. It is not signed yet, so if Windows says "Windows protected your PC", click **More info**, then **Run anyway**.
 3. Drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 4. Click **Show in Explorer** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
@@ -371,7 +371,9 @@ From 1.3 on, you don't need to download anything new from GitHub:
 - **New firmware:** when you patch, the app fetches the newest Plus build, checks that it comes from this project, and uses it. The header shows which build you get.
 - **New app versions:** the Mac and Windows apps check for a newer version of themselves and ask before updating. Your files are not changed.
 
-Then repeat the install steps with the same official `XDJ1KMK2.UPD`, without going back to the stock firmware first.
+Then repeat the install steps with the same official `XDJ1KMK2.UPD`, without going back to the stock firmware first. Move or delete the old `XDJ1KMK2-plus` folder before you patch: the 1.3 apps stop if the old file is still in it.
+
+Patch with internet. Without it, the apps make 1.3, the version built into them, not the newest.
 
 If you have 1.2 or older, download the 1.3 app from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) once. The Python script and Linux patcher also fetch new firmware, but get new versions of themselves from the release page. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
