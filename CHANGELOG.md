@@ -23,6 +23,7 @@
 
 ### Fixes
 
+- With NEXT CUE set to NAMES, tracks with an active memory loop now show their cue names again. Previously, one active loop could make the whole track show bar counts instead
 - Swapping USB sticks now refreshes the waveform overview even when both libraries use the same track IDs. This works over LINK too
 - Cue points, loops and waveforms stay aligned on long recordings over LINK
 - Fixed a case where pressing OUT with QUANTIZE on at slow speeds could leave the loop open
@@ -30,6 +31,7 @@
 
 ### Patcher apps
 
+- If you installed 1.3.7 before the cue name fix, patch the official v1.45 file again with the updated patcher and reinstall it on your player. The version stays at 1.3.7 (build F158)
 - The Mac, Windows and Python patchers all include 1.3.7 for offline use
 - If you already have the Mac app, open it online to get the update
 

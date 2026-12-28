@@ -49,7 +49,7 @@ int xdj_newer(xdj_fetch_fn fetch, void *fctx, xdj_release *rel, char *note, size
 void xdj_release_free(xdj_release *rel);
 
 /* ---- a newer version of this program (the manifest's "apps" entry; signed like the builds) ---- */
-#define XDJ_APP_BUILD 6   /* this program's own build number: raise it by one for every app release */
+#define XDJ_APP_BUILD 7   /* this program's own build number: raise it by one for every app release */
 typedef struct {
 	char version[32];
 	long build;
